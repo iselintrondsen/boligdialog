@@ -444,7 +444,7 @@
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">
-    <img src="../assets/transperant-icon2-cropped.png" alt="BoligDialog" />
+    <img src="assets/transperant-icon2-cropped.png" alt="BoligDialog" />
   </a>
   <div class="nav-links">
     <a href="#utleier">Funksjoner</a>
@@ -484,7 +484,7 @@
         <div class="phone-notch"><div class="phone-notch-pill"></div></div>
         <div class="screen">
           <div class="screen-header">
-            <div class="screen-logo-wrap"><img src="../assets/transperant-icon2-cropped.png" /></div>
+            <div class="screen-logo-wrap"><img src="assets/transperant-icon2-cropped.png" /></div>
           </div>
           <div class="screen-body">
             <div style="margin-bottom:2px;"><div style="font-size:7px;color:#6B7280;">Hei,</div><div style="font-size:12px;font-weight:700;color:#1A1A2E;">Iselin</div></div>
@@ -547,7 +547,7 @@
         <div class="phone-notch"><div class="phone-notch-pill"></div></div>
         <div class="screen">
           <div class="screen-header">
-            <div class="screen-logo-wrap"><img src="../assets/transperant-icon2-cropped.png" /></div>
+            <div class="screen-logo-wrap"><img src="assets/transperant-icon2-cropped.png" /></div>
           </div>
           <div style="background:#fff;padding:10px 12px 10px;border-bottom:1px solid #F3F4F6;">
             <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -661,7 +661,7 @@
         <div class="phone-notch"><div class="phone-notch-pill"></div></div>
         <div class="screen">
           <div class="screen-header">
-            <div class="screen-logo-wrap"><img src="../assets/transperant-icon2-cropped.png" /></div>
+            <div class="screen-logo-wrap"><img src="assets/transperant-icon2-cropped.png" /></div>
           </div>
           <div class="screen-body">
             <div style="margin-bottom:4px;"><div style="font-size:7px;color:#6B7280;">Hei,</div><div style="font-size:12px;font-weight:700;color:#1A1A2E;">Sara</div></div>
@@ -1124,7 +1124,7 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="../assets/transperant-icon2-cropped.png" alt="BoligDialog" />
+      <img src="assets/transperant-icon2-cropped.png" alt="BoligDialog" />
       <p>Enklere kommunikasjon mellom utleier og leietaker. Norsk app for norske forhold.</p>
     </div>
     <div class="footer-col">
@@ -1144,7 +1144,7 @@
     <div class="footer-col">
       <h4>Selskap</h4>
       <a href="#">Om oss</a>
-      <a href="#" onclick="event.preventDefault();document.getElementById('pvOverlay').classList.add('open')">Personvern</a>
+      <a href="#personvern" onclick="document.getElementById('pvOverlay').classList.add('open')">Personvern</a>
       <a href="#">Vilkår</a>
       <a href="#">Kontakt</a>
     </div>
@@ -1217,6 +1217,12 @@
   document.getElementById('pvOverlay').addEventListener('click', function(e) {
     if (e.target === this) this.classList.remove('open');
   });
+
+  // Åpne personvern-modalen direkte ved lenke til #personvern
+  // (f.eks. personvernlenken i App Store Connect).
+  if (window.location.hash === '#personvern') {
+    document.getElementById('pvOverlay').classList.add('open');
+  }
 
   document.querySelectorAll('.feature-card, .step').forEach(el => {
     el.style.opacity = '0';

@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { View, Image, StyleSheet } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import * as SecureStore from 'expo-secure-store';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
+import { syncPushToken } from '@/lib/notifications';
 
 function SplashScreen() {
   return (
@@ -41,11 +44,34 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
+    if (!user) return;
+    SecureStore.getItemAsync('notifications_enabled').then(val => {
+      syncPushToken(user.id, val !== 'false');
+    });
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (!user) return;
+    const sub = Notifications.addNotificationResponseReceivedListener((response) => {
+      const data = response.notification.request.content.data as { type?: string };
+      const group = user.role === 'landlord' ? '(landlord)' : '(tenant)';
+      if (data?.type === 'message') router.push(`/${group}/messages`);
+      else if (data?.type === 'issue') router.push(`/${group}/issues`);
+    });
+    return () => sub.remove();
+  }, [user?.role]);
+
+  useEffect(() => {
     if (loading) return;
 
     const inAuthGroup = segments[0] === '(auth)';
     const inTenantGroup = segments[0] === '(tenant)';
     const inLandlordGroup = segments[0] === '(landlord)';
+    const inInviteGroup = segments[0] === 'invite';
+
+    // Invitasjonsskjermen håndterer egen innlogging/registrering og
+    // navigerer selv videre når invitasjonen er godtatt.
+    if (inInviteGroup) return;
 
     if (!session && !inAuthGroup) {
       router.replace('/(auth)/login');

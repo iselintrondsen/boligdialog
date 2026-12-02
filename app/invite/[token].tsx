@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, TextInput, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { supabase } from '@/lib/supabase';
@@ -26,12 +26,16 @@ type InviteData = {
 
 export default function InviteScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
-  const { user } = useAuthStore();
+  const { user, fetchUser } = useAuthStore();
   const router = useRouter();
   const [invite, setInvite] = useState<InviteData | null>(null);
   const [loading, setLoading] = useState(true);
   const [accepting, setAccepting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState<'register' | 'login'>('register');
+  const [fullName, setFullName] = useState('');
+  const [password, setPassword] = useState('');
+  const [registering, setRegistering] = useState(false);
 
   useEffect(() => {
     const fetchInvite = async () => {
@@ -60,6 +64,42 @@ export default function InviteScreen() {
     };
     if (token) fetchInvite();
   }, [token]);
+
+  const handleRegister = async () => {
+    if (!invite) return;
+    if (fullName.trim().length < 2) {
+      Alert.alert('Feil', 'Navn må være minst 2 tegn.'); return;
+    }
+    if (password.length < 6) {
+      Alert.alert('Feil', 'Passord må være minst 6 tegn.'); return;
+    }
+
+    setRegistering(true);
+    const { data: authData, error: authError } = await supabase.auth.signUp({
+      email: invite.email,
+      password,
+    });
+    if (authError) {
+      setRegistering(false);
+      Alert.alert('Registrering feilet', authError.message);
+      return;
+    }
+    if (authData.user) {
+      const { error: profileError } = await supabase.from('users').insert({
+        id: authData.user.id, email: invite.email, full_name: fullName.trim(),
+        role: 'tenant', avatar_url: null, push_token: null,
+      });
+      if (profileError) {
+        setRegistering(false);
+        Alert.alert('Feil', `Kunne ikke opprette brukerprofil: ${profileError.message}`);
+        return;
+      }
+      // Hent brukerprofilen eksplisitt nå — onAuthStateChange i root-layout
+      // kan ellers rekke å kjøre før innsettingen over er ferdig.
+      await fetchUser(authData.user.id);
+    }
+    setRegistering(false);
+  };
 
   const handleAccept = async () => {
     if (!user || !invite) return;
@@ -131,10 +171,41 @@ export default function InviteScreen() {
             </View>
             {!user ? (
               <View style={s.authPrompt}>
-                <Text style={s.authText}>Du må være logget inn for å godta invitasjonen.</Text>
-                <TouchableOpacity style={s.btn} onPress={() => router.push('/(auth)/login')}>
-                  <Text style={s.btnText}>Logg inn</Text>
-                </TouchableOpacity>
+                {mode === 'register' ? (
+                  <>
+                    <Text style={s.authText}>Opprett en konto for å godta invitasjonen.</Text>
+                    <View style={s.formField}>
+                      <Text style={s.formLabel}>E-post</Text>
+                      <Text style={s.lockedEmail}>{invite?.email}</Text>
+                    </View>
+                    <View style={s.formField}>
+                      <Text style={s.formLabel}>Fullt navn</Text>
+                      <TextInput style={s.input} placeholder="Ola Nordmann" placeholderTextColor="#9CA3AF"
+                        autoComplete="name" value={fullName} onChangeText={setFullName} />
+                    </View>
+                    <View style={s.formField}>
+                      <Text style={s.formLabel}>Passord</Text>
+                      <TextInput style={s.input} placeholder="Minst 6 tegn" placeholderTextColor="#9CA3AF"
+                        secureTextEntry value={password} onChangeText={setPassword} />
+                    </View>
+                    <TouchableOpacity style={s.btn} onPress={handleRegister} disabled={registering}>
+                      {registering ? <ActivityIndicator color="#fff" /> : <Text style={s.btnText}>Opprett konto og godta</Text>}
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => setMode('login')}>
+                      <Text style={s.switchModeText}>Har du allerede konto? Logg inn</Text>
+                    </TouchableOpacity>
+                  </>
+                ) : (
+                  <>
+                    <Text style={s.authText}>Logg inn med kontoen knyttet til {invite?.email} for å godta invitasjonen.</Text>
+                    <TouchableOpacity style={s.btn} onPress={() => router.push('/(auth)/login')}>
+                      <Text style={s.btnText}>Logg inn</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => setMode('register')}>
+                      <Text style={s.switchModeText}>Har du ikke konto? Registrer deg</Text>
+                    </TouchableOpacity>
+                  </>
+                )}
               </View>
             ) : (
               <TouchableOpacity style={s.btn} onPress={handleAccept} disabled={accepting}>
@@ -165,6 +236,11 @@ const s = StyleSheet.create({
   detailRent: { color: BLUE, fontWeight: '700', fontSize: 18 },
   authPrompt: { alignItems: 'center', gap: 12, width: '100%' },
   authText: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
+  formField: { width: '100%' },
+  formLabel: { fontSize: 13, fontWeight: '500', color: '#1A1A2E', marginBottom: 6 },
+  lockedEmail: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#6B7280', backgroundColor: '#F5F7FA' },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  switchModeText: { color: BLUE, fontWeight: '500', fontSize: 14, marginTop: 4 },
   btn: { backgroundColor: BLUE, borderRadius: 12, paddingVertical: 16, paddingHorizontal: 32, alignItems: 'center', width: '100%' },
   btnText: { color: '#fff', fontWeight: '700', fontSize: 16 },
 });

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 import * as SecureStore from 'expo-secure-store';
+import { syncPushToken } from '@/lib/notifications';
 
 const BLUE = '#1A56A0';
 const VERSION = '1.0.0';
@@ -82,6 +83,7 @@ export function ProfileScreen({ role, stats }: Props) {
   const handleToggleNotifications = async (val: boolean) => {
     setNotificationsEnabled(val);
     await SecureStore.setItemAsync('notifications_enabled', String(val));
+    await syncPushToken(user!.id, val);
   };
 
   const handleSaveName = async () => {

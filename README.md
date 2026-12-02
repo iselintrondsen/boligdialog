@@ -219,7 +219,7 @@ eas submit --platform ios --profile production
 
 ## Veikart
 
-- [ ] Push-varsler for nye meldinger og feilmeldinger
+- [x] Push-varsler for nye meldinger og feilmeldinger
 - [ ] Android-testing og -lansering
 - [ ] Betalingsintegrasjon for husleie
 - [ ] Eksport av rapporter til PDF
