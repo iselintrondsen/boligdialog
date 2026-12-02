@@ -150,16 +150,16 @@ export default function TenantHomeScreen() {
         <Text style={s.sectionLabel}>SNARVEIER</Text>
         <View style={s.quickGrid}>
           <TouchableOpacity style={s.quickCard} onPress={() => router.push('/(tenant)/inspections')} activeOpacity={0.8}>
-            <View style={[s.quickIcon, { backgroundColor: '#FEF3C7' }]}>
-              <Ionicons name="clipboard-outline" size={24} color="#F59E0B" />
+            <View style={s.quickIcon}>
+              <Ionicons name="clipboard-outline" size={24} color="#fff" />
             </View>
             <Text style={s.quickLabel}>Rapporter</Text>
             <Text style={s.quickSub}>Inn- og utflytting</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={s.quickCard} onPress={() => router.push('/(tenant)/documents')} activeOpacity={0.8}>
-            <View style={[s.quickIcon, { backgroundColor: '#EDE9FE' }]}>
-              <Ionicons name="document-text-outline" size={24} color="#7C3AED" />
+            <View style={s.quickIcon}>
+              <Ionicons name="document-text-outline" size={24} color="#fff" />
             </View>
             <Text style={s.quickLabel}>Dokumenter</Text>
             <Text style={s.quickSub}>Kontrakt og kvitteringer</Text>
@@ -198,7 +198,7 @@ const s = StyleSheet.create({
   connectBtnText:     { color: '#fff', fontWeight: '600', fontSize: 15 },
   quickGrid:          { flexDirection: 'row', gap: 12, marginBottom: 4 },
   quickCard:          { flex: 1, backgroundColor: '#fff', borderRadius: 16, padding: 16, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2, gap: 6 },
-  quickIcon:          { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 2 },
+  quickIcon:          { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 2, backgroundColor: '#0B2142' },
   quickLabel:         { fontSize: 14, fontWeight: '600', color: '#0B2142' },
   quickSub:           { fontSize: 12, color: '#6B7280' },
 });

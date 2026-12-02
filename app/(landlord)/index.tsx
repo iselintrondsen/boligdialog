@@ -10,9 +10,9 @@ const BLUE = '#0069E0';
 
 type Stats = { open: number; in_progress: number; active_units: number; unread: number };
 
-function StatCard({ label, value, bgColor, icon }: { label: string; value: string | number; bgColor: string; icon: React.ReactNode }) {
+function StatCard({ label, value, icon }: { label: string; value: string | number; icon: React.ReactNode }) {
   return (
-    <View style={[s.statCard, { backgroundColor: bgColor }]}>
+    <View style={s.statCard}>
       {icon}
       <Text style={s.statValue}>{value}</Text>
       <Text style={s.statLabel}>{label}</Text>
@@ -61,9 +61,9 @@ export default function LandlordDashboardScreen() {
 
         {loading ? <ActivityIndicator color={BLUE} style={{ marginBottom: 16 }} /> : (
           <View style={s.statsRow}>
-            <StatCard label="Åpne feil" value={stats.open} bgColor="#FEF2F2" icon={<AlertIcon color="#EF4444" size={20} />} />
-            <StatCard label="Behandles" value={stats.in_progress} bgColor="#FFFBEB" icon={<WrenchIcon color="#F59E0B" size={20} />} />
-            <StatCard label="Leietakere" value={stats.active_units} bgColor="#F0FDF4" icon={<BuildingIcon color="#0FBF8A" size={20} />} />
+            <StatCard label="Åpne feil" value={stats.open} icon={<AlertIcon color="#EF4444" size={20} />} />
+            <StatCard label="Behandles" value={stats.in_progress} icon={<WrenchIcon color="#F59E0B" size={20} />} />
+            <StatCard label="Leietakere" value={stats.active_units} icon={<BuildingIcon color="#0FBF8A" size={20} />} />
           </View>
         )}
 
@@ -105,7 +105,7 @@ const s = StyleSheet.create({
   greetSub: { fontSize: 14, color: '#6B7280' },
   greetName: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   statsRow: { flexDirection: 'row', gap: 12, marginBottom: 16 },
-  statCard: { flex: 1, borderRadius: 16, padding: 16, gap: 6 },
+  statCard: { flex: 1, borderRadius: 16, padding: 16, gap: 6, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5E7EB' },
   statValue: { fontSize: 22, fontWeight: '700', color: '#0B2142' },
   statLabel: { fontSize: 11, color: '#6B7280' },
   card: { backgroundColor: '#fff', borderRadius: 16, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 12, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },

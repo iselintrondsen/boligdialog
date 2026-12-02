@@ -185,8 +185,8 @@ export function ProfileScreen({ role, stats }: Props) {
         <View style={s.section}>
           <View style={s.row}>
             <View style={s.rowLeft}>
-              <View style={[s.rowIcon, { backgroundColor: '#E3EFFC' }]}>
-                <Ionicons name="notifications-outline" size={18} color={BLUE} />
+              <View style={s.rowIcon}>
+                <Ionicons name="notifications-outline" size={18} color="#fff" />
               </View>
               <Text style={s.rowLabel}>Varslinger</Text>
             </View>
@@ -198,8 +198,8 @@ export function ProfileScreen({ role, stats }: Props) {
 
           <TouchableOpacity style={s.row} onPress={handleResetPassword} disabled={sendingReset}>
             <View style={s.rowLeft}>
-              <View style={[s.rowIcon, { backgroundColor: '#F0FDF4' }]}>
-                <Ionicons name="lock-closed-outline" size={18} color="#0FBF8A" />
+              <View style={s.rowIcon}>
+                <Ionicons name="lock-closed-outline" size={18} color="#fff" />
               </View>
               <Text style={s.rowLabel}>Bytt passord</Text>
             </View>
@@ -212,8 +212,8 @@ export function ProfileScreen({ role, stats }: Props) {
         <View style={s.section}>
           <View style={s.row}>
             <View style={s.rowLeft}>
-              <View style={[s.rowIcon, { backgroundColor: '#F5F3FF' }]}>
-                <Ionicons name="information-circle-outline" size={18} color="#7C3AED" />
+              <View style={s.rowIcon}>
+                <Ionicons name="information-circle-outline" size={18} color="#fff" />
               </View>
               <Text style={s.rowLabel}>Versjon</Text>
             </View>
@@ -224,8 +224,8 @@ export function ProfileScreen({ role, stats }: Props) {
 
           <View style={s.row}>
             <View style={s.rowLeft}>
-              <View style={[s.rowIcon, { backgroundColor: '#FFF7ED' }]}>
-                <Ionicons name="mail-outline" size={18} color="#EA580C" />
+              <View style={s.rowIcon}>
+                <Ionicons name="mail-outline" size={18} color="#fff" />
               </View>
               <Text style={s.rowLabel}>Kontakt support</Text>
             </View>
@@ -236,8 +236,8 @@ export function ProfileScreen({ role, stats }: Props) {
 
           <TouchableOpacity style={s.row} onPress={() => setShowPrivacyModal(true)}>
             <View style={s.rowLeft}>
-              <View style={[s.rowIcon, { backgroundColor: '#FEF2F2' }]}>
-                <Ionicons name="shield-checkmark-outline" size={18} color="#EF4444" />
+              <View style={s.rowIcon}>
+                <Ionicons name="shield-checkmark-outline" size={18} color="#fff" />
               </View>
               <Text style={s.rowLabel}>Personvern</Text>
             </View>
@@ -315,7 +315,7 @@ const s = StyleSheet.create({
   section: { backgroundColor: '#fff', borderRadius: 16, marginBottom: 20, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14 },
   rowLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rowIcon: { width: 34, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  rowIcon: { width: 34, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   rowLabel: { fontSize: 15, color: '#0B2142' },
   rowValue: { fontSize: 13, color: '#6B7280' },
   divider: { height: 1, backgroundColor: '#F5F7FA', marginLeft: 62 },
