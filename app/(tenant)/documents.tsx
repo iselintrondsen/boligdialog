@@ -11,11 +11,11 @@ import { DocumentRow, DocumentCategory } from '@/lib/types';
 
 const BLUE = '#0069E0';
 
-const CATEGORIES: { key: DocumentCategory; label: string; icon: string; color: string }[] = [
-  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline', color: '#0069E0' },
-  { key: 'rules',     label: 'Husregler',  icon: 'list-outline',           color: '#7C3AED' },
-  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline',        color: '#0FBF8A' },
-  { key: 'other',     label: 'Annet',      icon: 'attach-outline',         color: '#6B7280' },
+const CATEGORIES: { key: DocumentCategory; label: string; icon: string }[] = [
+  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline' },
+  { key: 'rules',     label: 'Husregler',  icon: 'list-outline' },
+  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline' },
+  { key: 'other',     label: 'Annet',      icon: 'attach-outline' },
 ];
 
 type PendingFile = { uri: string; name: string; mimeType: string };
@@ -177,8 +177,8 @@ export default function TenantDocumentsScreen() {
           const cat = CATEGORIES.find(c => c.key === item.category) ?? CATEGORIES[3];
           return (
             <TouchableOpacity style={s.card} onPress={() => openDoc(item)}>
-              <View style={[s.iconWrap, { backgroundColor: cat.color + '18' }]}>
-                <Ionicons name={(isImage(item.name) ? 'image-outline' : cat.icon) as any} size={22} color={cat.color} />
+              <View style={s.iconWrap}>
+                <Ionicons name={(isImage(item.name) ? 'image-outline' : cat.icon) as any} size={22} color="#fff" />
               </View>
               <View style={s.cardInfo}>
                 <Text style={s.cardName} numberOfLines={1}>{item.name}</Text>
@@ -203,8 +203,8 @@ export default function TenantDocumentsScreen() {
             <View style={s.catList}>
               {CATEGORIES.map(cat => (
                 <TouchableOpacity key={cat.key} style={s.catRow} onPress={() => pickSource(cat.key)}>
-                  <View style={[s.catIcon, { backgroundColor: cat.color + '18' }]}>
-                    <Ionicons name={cat.icon as any} size={22} color={cat.color} />
+                  <View style={s.catIcon}>
+                    <Ionicons name={cat.icon as any} size={22} color="#fff" />
                   </View>
                   <Text style={s.catLabel}>{cat.label}</Text>
                   <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
@@ -236,7 +236,7 @@ const s = StyleSheet.create({
   uploadBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: BLUE, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   uploadBtnText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   card: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 16, padding: 14, gap: 12, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
-  iconWrap: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  iconWrap: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   cardInfo: { flex: 1, gap: 3 },
   cardName: { fontSize: 14, fontWeight: '600', color: '#0B2142' },
   cardMeta: { fontSize: 12, color: '#6B7280' },
@@ -251,7 +251,7 @@ const s = StyleSheet.create({
   sheetFile: { fontSize: 13, color: '#6B7280', marginBottom: 12 },
   catList: { gap: 8 },
   catRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
-  catIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  catIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   catLabel: { flex: 1, fontSize: 15, fontWeight: '500', color: '#0B2142' },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center' },
   previewImg: { width: '95%', height: '80%' },

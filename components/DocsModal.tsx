@@ -14,11 +14,11 @@ import { useAuthStore } from '@/stores/authStore';
 
 const BLUE = '#0069E0';
 
-const DOC_CATEGORIES: { key: DocumentCategory; label: string; icon: string; color: string }[] = [
-  { key: 'contract', label: 'Kontrakt',   icon: 'document-text-outline', color: '#0069E0' },
-  { key: 'rules',    label: 'Husregler',  icon: 'list-outline',           color: '#7C3AED' },
-  { key: 'receipt',  label: 'Kvittering', icon: 'receipt-outline',        color: '#0FBF8A' },
-  { key: 'other',    label: 'Annet',      icon: 'attach-outline',         color: '#6B7280' },
+const DOC_CATEGORIES: { key: DocumentCategory; label: string; icon: string }[] = [
+  { key: 'contract', label: 'Kontrakt',   icon: 'document-text-outline' },
+  { key: 'rules',    label: 'Husregler',  icon: 'list-outline' },
+  { key: 'receipt',  label: 'Kvittering', icon: 'receipt-outline' },
+  { key: 'other',    label: 'Annet',      icon: 'attach-outline' },
 ];
 
 function isImage(name: string) {
@@ -189,8 +189,8 @@ export function DocsModal({ visible, onClose, unitId, unitNumber }: Props) {
               const cat = DOC_CATEGORIES.find(c => c.key === doc.category) ?? DOC_CATEGORIES[3];
               return (
                 <TouchableOpacity key={doc.id} style={s.docRow} onPress={() => openDoc(doc)}>
-                  <View style={[s.docIcon, { backgroundColor: cat.color + '18' }]}>
-                    <Ionicons name={(isImage(doc.name) ? 'image-outline' : cat.icon) as any} size={20} color={cat.color} />
+                  <View style={s.docIcon}>
+                    <Ionicons name={(isImage(doc.name) ? 'image-outline' : cat.icon) as any} size={20} color="#fff" />
                   </View>
                   <View style={s.docInfo}>
                     <Text style={s.docName} numberOfLines={1}>{doc.name}</Text>
@@ -222,8 +222,8 @@ export function DocsModal({ visible, onClose, unitId, unitNumber }: Props) {
                       style={s.catRow}
                       onPress={() => onCategorySelected(cat.key)}
                     >
-                      <View style={[s.catIcon, { backgroundColor: cat.color + '18' }]}>
-                        <Ionicons name={cat.icon as any} size={22} color={cat.color} />
+                      <View style={s.catIcon}>
+                        <Ionicons name={cat.icon as any} size={22} color="#fff" />
                       </View>
                       <Text style={s.catLabel}>{cat.label}</Text>
                       <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
@@ -262,7 +262,7 @@ const s = StyleSheet.create({
   emptyText:    { color: '#6B7280', fontSize: 14, textAlign: 'center' },
   list:         { padding: 16, gap: 10 },
   docRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
-  docIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  docIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   docInfo:      { flex: 1 },
   docName:      { fontSize: 14, fontWeight: '500', color: '#0B2142' },
   docMeta:      { fontSize: 12, color: '#6B7280', marginTop: 2 },
@@ -272,7 +272,7 @@ const s = StyleSheet.create({
   handle:       { width: 40, height: 4, backgroundColor: '#E5E7EB', borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
   sheetTitle:   { fontSize: 17, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   catRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
-  catIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  catIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   catLabel:     { flex: 1, fontSize: 15, fontWeight: '500', color: '#0B2142' },
   // Image preview overlay
   previewOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center' },

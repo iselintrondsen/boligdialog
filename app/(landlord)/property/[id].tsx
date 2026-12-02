@@ -12,11 +12,11 @@ import { PropertyRow, UnitRow, DocumentCategory, LeaseRow } from '@/lib/types';
 import { Ionicons } from '@expo/vector-icons';
 
 
-const DOC_CATEGORIES: { key: DocumentCategory; label: string; icon: string; color: string }[] = [
-  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline', color: '#0069E0' },
-  { key: 'rules',     label: 'Husregler',  icon: 'list-outline',           color: '#7C3AED' },
-  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline',        color: '#0FBF8A' },
-  { key: 'other',     label: 'Annet',      icon: 'attach-outline',         color: '#6B7280' },
+const DOC_CATEGORIES: { key: DocumentCategory; label: string; icon: string }[] = [
+  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline' },
+  { key: 'rules',     label: 'Husregler',  icon: 'list-outline' },
+  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline' },
+  { key: 'other',     label: 'Annet',      icon: 'attach-outline' },
 ];
 
 function isImage(name: string) { return /\.(jpg|jpeg|png|gif|webp|heic|heif|bmp|tiff|tif|svg)$/i.test(name); }

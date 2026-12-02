@@ -13,13 +13,13 @@ import { ExpenseRow, ExpenseCategory } from '@/lib/types';
 
 const BLUE = '#0069E0';
 
-const CATEGORIES: { key: ExpenseCategory; label: string; icon: string; color: string }[] = [
-  { key: 'maintenance', label: 'Vedlikehold',    icon: 'construct-outline',            color: '#3B82F6' },
-  { key: 'repair',      label: 'Reparasjon',      icon: 'hammer-outline',               color: '#F59E0B' },
-  { key: 'utilities',   label: 'Strøm/vann',      icon: 'flash-outline',                color: '#0FBF8A' },
-  { key: 'insurance',   label: 'Forsikring',       icon: 'shield-outline',               color: '#8B5CF6' },
-  { key: 'tax',         label: 'Avgifter/skatt',   icon: 'receipt-outline',              color: '#EF4444' },
-  { key: 'other',       label: 'Annet',            icon: 'ellipsis-horizontal-outline',  color: '#6B7280' },
+const CATEGORIES: { key: ExpenseCategory; label: string; icon: string }[] = [
+  { key: 'maintenance', label: 'Vedlikehold',    icon: 'construct-outline' },
+  { key: 'repair',      label: 'Reparasjon',      icon: 'hammer-outline' },
+  { key: 'utilities',   label: 'Strøm/vann',      icon: 'flash-outline' },
+  { key: 'insurance',   label: 'Forsikring',       icon: 'shield-outline' },
+  { key: 'tax',         label: 'Avgifter/skatt',   icon: 'receipt-outline' },
+  { key: 'other',       label: 'Annet',            icon: 'ellipsis-horizontal-outline' },
 ];
 
 interface Props {
@@ -116,8 +116,8 @@ export function ExpensesModal({ visible, onClose, unitId, unitNumber }: Props) {
                 {/* Category */}
                 <Text style={s.label}>Kategori</Text>
                 <TouchableOpacity style={s.catSelect} onPress={() => setShowCatPicker(true)}>
-                  <View style={[s.catDot, { backgroundColor: selectedCat.color + '22' }]}>
-                    <Ionicons name={selectedCat.icon as any} size={16} color={selectedCat.color} />
+                  <View style={s.catDot}>
+                    <Ionicons name={selectedCat.icon as any} size={16} color="#fff" />
                   </View>
                   <Text style={s.catSelectText}>{selectedCat.label}</Text>
                   <Ionicons name="chevron-down" size={16} color="#9CA3AF" />
@@ -189,8 +189,8 @@ export function ExpensesModal({ visible, onClose, unitId, unitNumber }: Props) {
                 const cat = CATEGORIES.find(c => c.key === exp.category) ?? CATEGORIES[5];
                 return (
                   <TouchableOpacity key={exp.id} style={s.expRow} onLongPress={() => handleDelete(exp)}>
-                    <View style={[s.expIcon, { backgroundColor: cat.color + '18' }]}>
-                      <Ionicons name={cat.icon as any} size={20} color={cat.color} />
+                    <View style={s.expIcon}>
+                      <Ionicons name={cat.icon as any} size={20} color="#fff" />
                     </View>
                     <View style={s.expInfo}>
                       <Text style={s.expDesc} numberOfLines={1}>{exp.description}</Text>
@@ -214,8 +214,8 @@ export function ExpensesModal({ visible, onClose, unitId, unitNumber }: Props) {
                     {CATEGORIES.map(cat => (
                       <TouchableOpacity key={cat.key} style={s.catRow}
                         onPress={() => { setForm(p => ({ ...p, category: cat.key })); setShowCatPicker(false); }}>
-                        <View style={[s.catDot, { backgroundColor: cat.color + '22' }]}>
-                          <Ionicons name={cat.icon as any} size={18} color={cat.color} />
+                        <View style={s.catDot}>
+                          <Ionicons name={cat.icon as any} size={18} color="#fff" />
                         </View>
                         <Text style={s.catLabel}>{cat.label}</Text>
                         {form.category === cat.key && <Ionicons name="checkmark" size={18} color={BLUE} />}
@@ -253,7 +253,7 @@ const s = StyleSheet.create({
   empty:        { alignItems: 'center', justifyContent: 'center', gap: 12, padding: 40 },
   emptyText:    { color: '#6B7280', fontSize: 14, textAlign: 'center' },
   expRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 14, padding: 14 },
-  expIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  expIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   expInfo:      { flex: 1 },
   expDesc:      { fontSize: 14, fontWeight: '500', color: '#0B2142' },
   expMeta:      { fontSize: 12, color: '#6B7280', marginTop: 2 },
@@ -263,6 +263,6 @@ const s = StyleSheet.create({
   handle:       { width: 40, height: 4, backgroundColor: '#E5E7EB', borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
   sheetTitle:   { fontSize: 17, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   catRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, backgroundColor: '#F9FAFB' },
-  catDot:       { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  catDot:       { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   catLabel:     { flex: 1, fontSize: 15, color: '#0B2142' },
 });
