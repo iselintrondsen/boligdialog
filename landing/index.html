@@ -5,28 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BoligDialog: Enklere hverdag for utleier og leietaker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --blue: #1A56A0;
-      --blue-light: #EBF4FF;
-      --green: #10B981;
+      --blue: #0069E0;
+      --blue-light: #E3EFFC;
+      --green: #0FBF8A;
       --amber: #F59E0B;
       --red: #EF4444;
       --purple: #7C3AED;
       --bg: #F5F7FA;
-      --dark: #1A1A2E;
+      --dark: #0B2142;
+      --navy-deep: #081C33;
       --gray: #6B7280;
       --gray-light: #E5E7EB;
       --white: #ffffff;
     }
 
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+    body { font-family: 'Public Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+    h1, h2, h3, .step-num, .stat-num { font-family: 'Lexend', sans-serif; }
 
     ion-icon { display: block; }
 
@@ -54,16 +56,10 @@
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      background: linear-gradient(160deg, #EBF4FF 0%, #F5F7FA 55%, #E8F5EE 100%);
+      background: var(--navy-deep);
       display: flex; align-items: center;
       padding: 100px 64px 80px;
       position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: ''; position: absolute; top: -200px; right: -100px;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(26,86,160,0.07) 0%, transparent 70%);
-      border-radius: 50%;
     }
     .hero-left {
       flex: 1; max-width: 520px; padding-right: 48px;
@@ -73,32 +69,31 @@
       flex: 1; display: flex; align-items: flex-end; justify-content: center;
     }
     .hero h1 {
-      font-size: clamp(34px, 4vw, 60px); font-weight: 900;
-      line-height: 1.08; letter-spacing: -2px;
-      color: var(--dark); margin-bottom: 20px;
+      font-size: clamp(34px, 4vw, 60px); font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.01em;
+      color: #F3F7FC; margin-bottom: 20px;
     }
     .hero h1 em { font-style: normal; color: var(--blue); }
     .hero p {
-      font-size: clamp(15px, 1.4vw, 18px); color: var(--gray);
+      font-size: clamp(15px, 1.4vw, 18px); color: rgba(243,247,252,0.68);
       margin-bottom: 40px; line-height: 1.7;
     }
     .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn-primary {
-      background: var(--blue); color: #fff; padding: 16px 32px; border-radius: 14px;
+      background: var(--blue); color: #fff; padding: 16px 32px; border-radius: 10px;
       font-weight: 700; font-size: 16px; text-decoration: none;
       display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 8px 28px rgba(26,86,160,0.32);
-      transition: transform .2s, box-shadow .2s;
+      transition: opacity .2s;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(26,86,160,0.42); }
+    .btn-primary:hover { opacity: 0.88; }
     .btn-secondary {
-      background: #fff; color: var(--dark); padding: 16px 32px; border-radius: 14px;
+      background: transparent; color: #F3F7FC; padding: 16px 32px; border-radius: 10px;
       font-weight: 700; font-size: 16px; text-decoration: none;
-      border: 1.5px solid var(--gray-light);
+      border: 1.5px solid rgba(243,247,252,0.28);
       display: flex; align-items: center; gap: 10px;
-      transition: border-color .2s, transform .2s;
+      transition: border-color .2s;
     }
-    .btn-secondary:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .btn-secondary:hover { border-color: rgba(243,247,252,0.6); }
 
     /* ── PHONES ── */
     .phones { display: flex; align-items: flex-end; justify-content: center; gap: 20px; position: relative; z-index: 1; }
@@ -346,7 +341,7 @@
 
     /* ── CTA ── */
     .cta-section {
-      background: linear-gradient(135deg, #1A3F7A 0%, #1A56A0 60%, #2563EB 100%);
+      background: var(--navy-deep);
       padding: 110px 24px; text-align: center; color: #fff;
     }
     .cta-section h2 {
