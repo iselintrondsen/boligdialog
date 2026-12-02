@@ -11,12 +11,12 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 import { ExpenseRow, ExpenseCategory } from '@/lib/types';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const CATEGORIES: { key: ExpenseCategory; label: string; icon: string; color: string }[] = [
   { key: 'maintenance', label: 'Vedlikehold',    icon: 'construct-outline',            color: '#3B82F6' },
   { key: 'repair',      label: 'Reparasjon',      icon: 'hammer-outline',               color: '#F59E0B' },
-  { key: 'utilities',   label: 'Strøm/vann',      icon: 'flash-outline',                color: '#10B981' },
+  { key: 'utilities',   label: 'Strøm/vann',      icon: 'flash-outline',                color: '#0FBF8A' },
   { key: 'insurance',   label: 'Forsikring',       icon: 'shield-outline',               color: '#8B5CF6' },
   { key: 'tax',         label: 'Avgifter/skatt',   icon: 'receipt-outline',              color: '#EF4444' },
   { key: 'other',       label: 'Annet',            icon: 'ellipsis-horizontal-outline',  color: '#6B7280' },
@@ -148,7 +148,7 @@ export function ExpensesModal({ visible, onClose, unitId, unitNumber }: Props) {
                 {/* Date */}
                 <Text style={s.label}>Dato</Text>
                 <TouchableOpacity style={s.input} onPress={() => setShowDatePicker(true)}>
-                  <Text style={{ color: '#1A1A2E', fontSize: 16 }}>
+                  <Text style={{ color: '#0B2142', fontSize: 16 }}>
                     {form.date.toLocaleDateString('nb-NO')}
                   </Text>
                 </TouchableOpacity>
@@ -235,19 +235,19 @@ export function ExpensesModal({ visible, onClose, unitId, unitNumber }: Props) {
 const s = StyleSheet.create({
   safe:         { flex: 1, backgroundColor: '#F5F7FA' },
   header:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 14, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  title:        { fontSize: 16, fontWeight: '600', color: '#1A1A2E' },
+  title:        { fontSize: 16, fontWeight: '600', color: '#0B2142' },
   cancel:       { color: '#6B7280', fontSize: 16 },
   addBtn:       { color: BLUE, fontSize: 16, fontWeight: '600' },
   body:         { padding: 16, gap: 12, paddingBottom: 40 },
   formCard:     { backgroundColor: '#fff', borderRadius: 16, padding: 16, gap: 10 },
-  formTitle:    { fontSize: 16, fontWeight: '700', color: '#1A1A2E', marginBottom: 4 },
+  formTitle:    { fontSize: 16, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   label:        { fontSize: 13, fontWeight: '500', color: '#6B7280' },
-  input:        { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F9FAFB' },
+  input:        { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: '#0B2142', backgroundColor: '#F9FAFB' },
   catSelect:    { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: '#F9FAFB' },
-  catSelectText:{ flex: 1, fontSize: 16, color: '#1A1A2E' },
+  catSelectText:{ flex: 1, fontSize: 16, color: '#0B2142' },
   saveBtn:      { backgroundColor: BLUE, borderRadius: 12, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
   saveBtnText:  { color: '#fff', fontWeight: '600', fontSize: 16 },
-  summaryCard:  { backgroundColor: '#EBF4FF', borderRadius: 14, padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  summaryCard:  { backgroundColor: '#E3EFFC', borderRadius: 14, padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   summaryLabel: { fontSize: 14, color: BLUE },
   summaryAmount:{ fontSize: 18, fontWeight: '700', color: BLUE },
   empty:        { alignItems: 'center', justifyContent: 'center', gap: 12, padding: 40 },
@@ -255,14 +255,14 @@ const s = StyleSheet.create({
   expRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 14, padding: 14 },
   expIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   expInfo:      { flex: 1 },
-  expDesc:      { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
+  expDesc:      { fontSize: 14, fontWeight: '500', color: '#0B2142' },
   expMeta:      { fontSize: 12, color: '#6B7280', marginTop: 2 },
-  expAmount:    { fontSize: 15, fontWeight: '700', color: '#1A1A2E' },
+  expAmount:    { fontSize: 15, fontWeight: '700', color: '#0B2142' },
   catBackdrop:  { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
   catSheet:     { backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 8 },
   handle:       { width: 40, height: 4, backgroundColor: '#E5E7EB', borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
-  sheetTitle:   { fontSize: 17, fontWeight: '700', color: '#1A1A2E', marginBottom: 4 },
+  sheetTitle:   { fontSize: 17, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   catRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, backgroundColor: '#F9FAFB' },
   catDot:       { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  catLabel:     { flex: 1, fontSize: 15, color: '#1A1A2E' },
+  catLabel:     { flex: 1, fontSize: 15, color: '#0B2142' },
 });

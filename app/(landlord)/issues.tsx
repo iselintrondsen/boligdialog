@@ -6,12 +6,12 @@ import { useAuthStore } from '@/stores/authStore';
 import { IssueRow } from '@/lib/types';
 import { Ionicons } from '@expo/vector-icons';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const STATUS_MAP = {
   open: { label: 'Åpen', color: '#EF4444', bg: '#FEF2F2' },
   in_progress: { label: 'Under behandling', color: '#F59E0B', bg: '#FFFBEB' },
-  resolved: { label: 'Løst', color: '#10B981', bg: '#F0FDF4' },
+  resolved: { label: 'Løst', color: '#0FBF8A', bg: '#F0FDF4' },
 };
 
 const CATEGORIES: Record<string, string> = {
@@ -114,7 +114,7 @@ export default function LandlordIssuesScreen() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   header: { paddingHorizontal: 20, paddingTop: 0, paddingBottom: 8 },
-  title: { fontSize: 24, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   filterRow: { flexDirection: 'row', paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
   filterBtn: { borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#E5E7EB' },
   filterBtnActive: { backgroundColor: BLUE },
@@ -128,11 +128,11 @@ const s = StyleSheet.create({
   cardDate: { fontSize: 12, color: '#9CA3AF' },
   badge: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { fontSize: 12, fontWeight: '600' },
-  cardTitle: { fontSize: 15, fontWeight: '600', color: '#1A1A2E' },
+  cardTitle: { fontSize: 15, fontWeight: '600', color: '#0B2142' },
   cardDesc: { color: '#6B7280', fontSize: 13 },
   cardFooter: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   catLabel: { fontSize: 12, color: '#9CA3AF' },
   tapHint: { fontSize: 12, color: '#9CA3AF' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
 });

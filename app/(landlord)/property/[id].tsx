@@ -13,9 +13,9 @@ import { Ionicons } from '@expo/vector-icons';
 
 
 const DOC_CATEGORIES: { key: DocumentCategory; label: string; icon: string; color: string }[] = [
-  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline', color: '#1A56A0' },
+  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline', color: '#0069E0' },
   { key: 'rules',     label: 'Husregler',  icon: 'list-outline',           color: '#7C3AED' },
-  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline',        color: '#10B981' },
+  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline',        color: '#0FBF8A' },
   { key: 'other',     label: 'Annet',      icon: 'attach-outline',         color: '#6B7280' },
 ];
 
@@ -38,7 +38,7 @@ function leaseDuration(start: string, end: string | null) {
   return `${years} år ${rem} mnd`;
 }
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 type LeaseWithTenant = LeaseRow & { tenant_name: string; tenant_email: string };
 
@@ -284,7 +284,7 @@ export default function PropertyDetailScreen() {
 
   const statusLabel = (status?: InvitationStatus) => {
     if (!status) return null;
-    return { pending: { label: 'Invitert', color: '#F59E0B' }, accepted: { label: 'Aktiv leietaker', color: '#10B981' }, expired: { label: 'Utløpt', color: '#EF4444' } }[status];
+    return { pending: { label: 'Invitert', color: '#F59E0B' }, accepted: { label: 'Aktiv leietaker', color: '#0FBF8A' }, expired: { label: 'Utløpt', color: '#EF4444' } }[status];
   };
 
   const openUnitDetail = useCallback((item: UnitWithInvite) => {
@@ -604,7 +604,7 @@ export default function PropertyDetailScreen() {
                 <View key={lease.id} style={[s.leaseCard, isActive && s.leaseCardActive]}>
                   <View style={s.leaseCardHeader}>
                     <View style={s.leaseTenantRow}>
-                      <Ionicons name="person-circle-outline" size={20} color={isActive ? '#10B981' : '#6B7280'} />
+                      <Ionicons name="person-circle-outline" size={20} color={isActive ? '#0FBF8A' : '#6B7280'} />
                       <Text style={[s.leaseTenantName, isActive && { color: '#065F46' }]}>{lease.tenant_name}</Text>
                       {isActive && <View style={s.activeChip}><Text style={s.activeChipText}>Aktiv</Text></View>}
                     </View>
@@ -660,15 +660,15 @@ const s = StyleSheet.create({
   deleteBtnText: { color: '#EF4444', fontWeight: '600', fontSize: 15 },
   dangerNote: { fontSize: 12, color: '#9CA3AF', lineHeight: 18 },
   headerText: { flex: 1 },
-  title: { fontSize: 18, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 18, fontWeight: '700', color: '#0B2142' },
   subtitle: { fontSize: 13, color: '#6B7280' },
   list: { padding: 20, gap: 12 },
   sectionHeaderWrap: { gap: 10, marginBottom: 4 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sectionTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
-  broadcastBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#EBF4FF', borderWidth: 1, borderColor: '#BFDBFE', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },
+  sectionTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
+  broadcastBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#E3EFFC', borderWidth: 1, borderColor: '#BFDBFE', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },
   broadcastBtnText: { color: BLUE, fontSize: 14, fontWeight: '500', flex: 1 },
-  broadcastInfo: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, backgroundColor: '#EBF4FF', borderRadius: 12, padding: 14 },
+  broadcastInfo: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, backgroundColor: '#E3EFFC', borderRadius: 12, padding: 14 },
   broadcastInfoText: { color: BLUE, fontSize: 14, flex: 1, lineHeight: 20 },
   addBtn: { backgroundColor: BLUE, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   addBtnText: { color: '#fff', fontWeight: '600', fontSize: 14 },
@@ -676,52 +676,52 @@ const s = StyleSheet.create({
   unitRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', borderRadius: 14, paddingHorizontal: 18, paddingVertical: 16, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
   unitRowRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   unitInfo: { flex: 1, gap: 4 },
-  unitNumber: { fontSize: 17, fontWeight: '700', color: '#1A1A2E' },
+  unitNumber: { fontSize: 17, fontWeight: '700', color: '#0B2142' },
   unitRent: { fontSize: 14, color: '#6B7280', fontWeight: '500' },
   unitRentEmpty: { fontSize: 14, color: '#C4C9D4', fontStyle: 'italic' },
-  tenantDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#10B981' },
+  tenantDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#0FBF8A' },
   unitDetail: { fontSize: 13, color: '#6B7280' },
   badge: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { fontSize: 12, fontWeight: '600' },
   unitActions: { flexDirection: 'row', gap: 4 },
   iconBtn: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#F5F7FA', alignItems: 'center', justifyContent: 'center' },
-  iconBtnActive: { backgroundColor: '#EBF4FF' },
+  iconBtnActive: { backgroundColor: '#E3EFFC' },
   expandedActions: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   empty: { alignItems: 'center', paddingVertical: 40, gap: 12 },
   emptyText: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
   modal: { flex: 1, backgroundColor: '#fff' },
   modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  modalTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
+  modalTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
   cancel: { color: '#6B7280', fontSize: 16 },
   saveText: { color: BLUE, fontSize: 16, fontWeight: '600' },
   modalBody: { padding: 20, gap: 16 },
   field: { gap: 6 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
-  inviteInfo: { fontSize: 15, fontWeight: '500', color: '#1A1A2E', marginBottom: 4 },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142' },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
+  inviteInfo: { fontSize: 15, fontWeight: '500', color: '#0B2142', marginBottom: 4 },
   inviteNote: { fontSize: 13, color: '#6B7280', lineHeight: 19 },
-  expenseSummary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#EBF4FF', borderRadius: 14, padding: 16, marginBottom: 4 },
-  expenseSummaryLabel: { fontSize: 14, color: '#1A56A0', fontWeight: '500' },
-  expenseSummaryAmount: { fontSize: 20, fontWeight: '700', color: '#1A56A0' },
+  expenseSummary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#E3EFFC', borderRadius: 14, padding: 16, marginBottom: 4 },
+  expenseSummaryLabel: { fontSize: 14, color: '#0069E0', fontWeight: '500' },
+  expenseSummaryAmount: { fontSize: 20, fontWeight: '700', color: '#0069E0' },
   expenseCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14, gap: 12, borderWidth: 1, borderColor: '#E5E7EB' },
   expenseCatIcon: { width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   expenseInfo: { flex: 1, gap: 2 },
-  expenseDesc: { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
+  expenseDesc: { fontSize: 14, fontWeight: '500', color: '#0B2142' },
   expenseMeta: { fontSize: 12, color: '#6B7280' },
   expenseRight: { alignItems: 'flex-end', gap: 6 },
-  expenseAmount: { fontSize: 15, fontWeight: '700', color: '#1A1A2E' },
-  dateBtn: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderColor: '#BFDBFE', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, backgroundColor: '#EBF4FF' },
+  expenseAmount: { fontSize: 15, fontWeight: '700', color: '#0B2142' },
+  dateBtn: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderColor: '#BFDBFE', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, backgroundColor: '#E3EFFC' },
   dateBtnText: { fontSize: 15, color: BLUE, fontWeight: '500' },
   dateCloseBtn: { alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#E5E7EB', marginTop: 4 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 4 },
   sheetHandle: { width: 40, height: 4, backgroundColor: '#E5E7EB', borderRadius: 2, alignSelf: 'center', marginBottom: 12 },
-  sheetTitle: { fontSize: 17, fontWeight: '700', color: '#1A1A2E', marginBottom: 4 },
+  sheetTitle: { fontSize: 17, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   sheetFile: { fontSize: 13, color: '#6B7280', marginBottom: 12 },
   catList: { gap: 8 },
   catRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
   catIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  catLabel: { flex: 1, fontSize: 15, fontWeight: '500', color: '#1A1A2E' },
+  catLabel: { flex: 1, fontSize: 15, fontWeight: '500', color: '#0B2142' },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center' },
   previewImg: { width: '95%', height: '80%' },
   closePreview: { position: 'absolute', top: 56, right: 20 },
@@ -736,10 +736,10 @@ const s = StyleSheet.create({
   leaseCardActive: { backgroundColor: '#ECFDF5', borderColor: '#6EE7B7' },
   leaseCardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   leaseTenantRow: { flexDirection: 'row', alignItems: 'center', gap: 7, flex: 1 },
-  leaseTenantName: { fontSize: 15, fontWeight: '600', color: '#1A1A2E' },
+  leaseTenantName: { fontSize: 15, fontWeight: '600', color: '#0B2142' },
   leaseDuration: { fontSize: 13, fontWeight: '600', color: '#6B7280' },
   leasePeriod: { fontSize: 13, color: '#6B7280' },
   leaseTenantEmail: { fontSize: 12, color: '#9CA3AF' },
-  activeChip: { backgroundColor: '#10B981', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
+  activeChip: { backgroundColor: '#0FBF8A', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
   activeChipText: { fontSize: 11, fontWeight: '700', color: '#fff' },
 });

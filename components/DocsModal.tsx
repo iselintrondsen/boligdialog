@@ -12,12 +12,12 @@ import { uploadToStorage } from '@/lib/uploadFile';
 import { DocumentCategory, DocumentRow } from '@/lib/types';
 import { useAuthStore } from '@/stores/authStore';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const DOC_CATEGORIES: { key: DocumentCategory; label: string; icon: string; color: string }[] = [
-  { key: 'contract', label: 'Kontrakt',   icon: 'document-text-outline', color: '#1A56A0' },
+  { key: 'contract', label: 'Kontrakt',   icon: 'document-text-outline', color: '#0069E0' },
   { key: 'rules',    label: 'Husregler',  icon: 'list-outline',           color: '#7C3AED' },
-  { key: 'receipt',  label: 'Kvittering', icon: 'receipt-outline',        color: '#10B981' },
+  { key: 'receipt',  label: 'Kvittering', icon: 'receipt-outline',        color: '#0FBF8A' },
   { key: 'other',    label: 'Annet',      icon: 'attach-outline',         color: '#6B7280' },
 ];
 
@@ -255,7 +255,7 @@ export function DocsModal({ visible, onClose, unitId, unitNumber }: Props) {
 const s = StyleSheet.create({
   safe:         { flex: 1, backgroundColor: '#fff' },
   header:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  title:        { fontSize: 16, fontWeight: '600', color: '#1A1A2E' },
+  title:        { fontSize: 16, fontWeight: '600', color: '#0B2142' },
   cancel:       { color: '#6B7280', fontSize: 16 },
   uploadBtn:    { color: BLUE, fontSize: 16, fontWeight: '600' },
   empty:        { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 40 },
@@ -264,16 +264,16 @@ const s = StyleSheet.create({
   docRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
   docIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   docInfo:      { flex: 1 },
-  docName:      { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
+  docName:      { fontSize: 14, fontWeight: '500', color: '#0B2142' },
   docMeta:      { fontSize: 12, color: '#6B7280', marginTop: 2 },
   // Category picker overlay (no nested Modal)
   catBackdrop:  { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
   catSheet:     { backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 10 },
   handle:       { width: 40, height: 4, backgroundColor: '#E5E7EB', borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
-  sheetTitle:   { fontSize: 17, fontWeight: '700', color: '#1A1A2E', marginBottom: 4 },
+  sheetTitle:   { fontSize: 17, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   catRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
   catIcon:      { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  catLabel:     { flex: 1, fontSize: 15, fontWeight: '500', color: '#1A1A2E' },
+  catLabel:     { flex: 1, fontSize: 15, fontWeight: '500', color: '#0B2142' },
   // Image preview overlay
   previewOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center' },
   previewImg:   { width: '100%', height: '80%' },

@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { supabase } from '@/lib/supabase';
 import { AlertIcon, WrenchIcon, BuildingIcon, ChatIcon } from '@/components/Icon';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 type Stats = { open: number; in_progress: number; active_units: number; unread: number };
 
@@ -63,7 +63,7 @@ export default function LandlordDashboardScreen() {
           <View style={s.statsRow}>
             <StatCard label="Åpne feil" value={stats.open} bgColor="#FEF2F2" icon={<AlertIcon color="#EF4444" size={20} />} />
             <StatCard label="Behandles" value={stats.in_progress} bgColor="#FFFBEB" icon={<WrenchIcon color="#F59E0B" size={20} />} />
-            <StatCard label="Leietakere" value={stats.active_units} bgColor="#F0FDF4" icon={<BuildingIcon color="#10B981" size={20} />} />
+            <StatCard label="Leietakere" value={stats.active_units} bgColor="#F0FDF4" icon={<BuildingIcon color="#0FBF8A" size={20} />} />
           </View>
         )}
 
@@ -103,14 +103,14 @@ const s = StyleSheet.create({
   scroll: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
   greeting: { marginBottom: 24 },
   greetSub: { fontSize: 14, color: '#6B7280' },
-  greetName: { fontSize: 24, fontWeight: '700', color: '#1A1A2E' },
+  greetName: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   statsRow: { flexDirection: 'row', gap: 12, marginBottom: 16 },
   statCard: { flex: 1, borderRadius: 16, padding: 16, gap: 6 },
-  statValue: { fontSize: 22, fontWeight: '700', color: '#1A1A2E' },
+  statValue: { fontSize: 22, fontWeight: '700', color: '#0B2142' },
   statLabel: { fontSize: 11, color: '#6B7280' },
   card: { backgroundColor: '#fff', borderRadius: 16, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 12, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   cardText: { flex: 1 },
-  cardTitle: { fontWeight: '600', color: '#1A1A2E' },
+  cardTitle: { fontWeight: '600', color: '#0B2142' },
   cardSub: { color: '#6B7280', fontSize: 13 },
   cardArrow: { fontSize: 22, color: '#9CA3AF' },
 });

@@ -54,7 +54,7 @@ export default function ForgotPasswordScreen() {
   );
 }
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 const s = StyleSheet.create({
   flex: { flex: 1, backgroundColor: '#fff' },
   container: { flex: 1, paddingHorizontal: 24, paddingTop: 64 },
@@ -62,8 +62,8 @@ const s = StyleSheet.create({
   link: { color: BLUE, fontSize: 16 },
   title: { fontSize: 28, fontWeight: '700', color: BLUE, marginBottom: 8 },
   subtitle: { fontSize: 15, color: '#6B7280', marginBottom: 32 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E', marginBottom: 6 },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142', marginBottom: 6 },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
   error: { color: '#EF4444', fontSize: 13, marginTop: 4 },
   btn: { backgroundColor: BLUE, borderRadius: 12, paddingVertical: 16, alignItems: 'center', marginTop: 24 },
   btnText: { color: '#fff', fontWeight: '600', fontSize: 16 },

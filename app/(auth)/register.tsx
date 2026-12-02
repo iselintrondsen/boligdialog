@@ -112,7 +112,7 @@ export default function RegisterScreen() {
   );
 }
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 const s = StyleSheet.create({
   flex: { flex: 1, backgroundColor: '#fff' },
   scroll: { flexGrow: 1 },
@@ -121,13 +121,13 @@ const s = StyleSheet.create({
   title: { fontSize: 28, fontWeight: '700', color: BLUE, marginBottom: 4 },
   subtitle: { fontSize: 16, color: '#6B7280' },
   form: { gap: 16 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E', marginBottom: 6 },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142', marginBottom: 6 },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
   error: { color: '#EF4444', fontSize: 13, marginTop: 4 },
   roleRow: { flexDirection: 'row', gap: 12 },
   roleCard: { flex: 1, borderWidth: 2, borderColor: '#E5E7EB', borderRadius: 12, padding: 16, backgroundColor: '#F5F7FA' },
   roleCardActive: { borderColor: BLUE, backgroundColor: '#D5E8F0' },
-  roleLabel: { fontSize: 16, fontWeight: '600', color: '#1A1A2E' },
+  roleLabel: { fontSize: 16, fontWeight: '600', color: '#0B2142' },
   roleLabelActive: { color: BLUE },
   roleDesc: { fontSize: 12, color: '#6B7280', marginTop: 2 },
   btn: { backgroundColor: BLUE, borderRadius: 12, paddingVertical: 16, alignItems: 'center', marginTop: 32 },

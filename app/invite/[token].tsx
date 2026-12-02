@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 import { Ionicons } from '@expo/vector-icons';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 type InviteData = {
   id: string;
@@ -223,23 +223,23 @@ const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   container: { flex: 1, justifyContent: 'center', padding: 24 },
   errorBox: { alignItems: 'center', gap: 16 },
-  errorTitle: { fontSize: 22, fontWeight: '700', color: '#1A1A2E' },
+  errorTitle: { fontSize: 22, fontWeight: '700', color: '#0B2142' },
   errorText: { color: '#6B7280', textAlign: 'center', fontSize: 15 },
   inviteBox: { alignItems: 'center', gap: 16 },
-  iconCircle: { width: 88, height: 88, borderRadius: 44, backgroundColor: '#EBF4FF', alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 26, fontWeight: '700', color: '#1A1A2E' },
+  iconCircle: { width: 88, height: 88, borderRadius: 44, backgroundColor: '#E3EFFC', alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 26, fontWeight: '700', color: '#0B2142' },
   subtitle: { color: '#6B7280', fontSize: 15 },
   detailCard: { backgroundColor: '#fff', borderRadius: 16, padding: 20, width: '100%', gap: 4, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
-  detailAddress: { fontSize: 18, fontWeight: '700', color: '#1A1A2E' },
+  detailAddress: { fontSize: 18, fontWeight: '700', color: '#0B2142' },
   detailCity: { color: '#6B7280', fontSize: 14 },
-  detailUnit: { color: '#1A1A2E', fontWeight: '500', fontSize: 15, marginTop: 8 },
+  detailUnit: { color: '#0B2142', fontWeight: '500', fontSize: 15, marginTop: 8 },
   detailRent: { color: BLUE, fontWeight: '700', fontSize: 18 },
   authPrompt: { alignItems: 'center', gap: 12, width: '100%' },
   authText: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
   formField: { width: '100%' },
-  formLabel: { fontSize: 13, fontWeight: '500', color: '#1A1A2E', marginBottom: 6 },
+  formLabel: { fontSize: 13, fontWeight: '500', color: '#0B2142', marginBottom: 6 },
   lockedEmail: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#6B7280', backgroundColor: '#F5F7FA' },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#0B2142', backgroundColor: '#F5F7FA' },
   switchModeText: { color: BLUE, fontWeight: '500', fontSize: 14, marginTop: 4 },
   btn: { backgroundColor: BLUE, borderRadius: 12, paddingVertical: 16, paddingHorizontal: 32, alignItems: 'center', width: '100%' },
   btnText: { color: '#fff', fontWeight: '700', fontSize: 16 },

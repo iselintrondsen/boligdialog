@@ -17,7 +17,7 @@ import {
 
 
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const ROOMS: { key: InspectionItemCategory; label: string; icon: string }[] = [
   { key: 'kitchen',  label: 'Kjøkken',  icon: 'restaurant-outline' },
@@ -28,7 +28,7 @@ const ROOMS: { key: InspectionItemCategory; label: string; icon: string }[] = [
 ];
 
 const CONDITIONS: { key: InspectionItemCondition; label: string; color: string; bg: string }[] = [
-  { key: 'good', label: 'Bra',    color: '#10B981', bg: '#ECFDF5' },
+  { key: 'good', label: 'Bra',    color: '#0FBF8A', bg: '#ECFDF5' },
   { key: 'fair', label: 'Ok',     color: '#F59E0B', bg: '#FFFBEB' },
   { key: 'poor', label: 'Dårlig', color: '#EF4444', bg: '#FEF2F2' },
 ];
@@ -288,7 +288,7 @@ export default function InspectionScreen() {
     draft:            { label: 'Utkast',           color: '#6B7280' },
     sent_to_tenant:   { label: 'Hos leietaker',     color: '#3B82F6' },
     tenant_responded: { label: 'Leietaker svart',   color: '#F59E0B' },
-    locked:           { label: 'Låst',              color: '#10B981' },
+    locked:           { label: 'Låst',              color: '#0FBF8A' },
   }[status] ?? { label: status, color: '#6B7280' });
 
   // ─── CHECKLIST ────────────────────────────────────────────────────
@@ -334,7 +334,7 @@ export default function InspectionScreen() {
 
             {isLocked && (
               <View style={s.lockedBanner}>
-                <Ionicons name="lock-closed" size={18} color="#10B981" />
+                <Ionicons name="lock-closed" size={18} color="#0FBF8A" />
                 <Text style={s.lockedBannerText}>
                   Rapport låst · begge parter har godkjent
                   {(selectedReport as any).locked_at ? ` · ${new Date((selectedReport as any).locked_at).toLocaleDateString('nb-NO')}` : ''}
@@ -517,7 +517,7 @@ export default function InspectionScreen() {
       {loadingReports ? <ActivityIndicator style={{ flex: 1 }} color={BLUE} /> : (
         <ScrollView contentContainerStyle={s.listBody}>
           <View style={s.newReportRow}>
-            <TouchableOpacity style={[s.newReportBtn, { backgroundColor: '#EBF4FF', borderColor: '#BFDBFE' }]} onPress={() => startNewReport('move_in')}>
+            <TouchableOpacity style={[s.newReportBtn, { backgroundColor: '#E3EFFC', borderColor: '#BFDBFE' }]} onPress={() => startNewReport('move_in')}>
               <Ionicons name="log-in-outline" size={24} color={BLUE} />
               <Text style={[s.newReportBtnText, { color: BLUE }]}>Innflyttings-{'\n'}rapport</Text>
             </TouchableOpacity>
@@ -532,7 +532,7 @@ export default function InspectionScreen() {
             const st = statusInfo(report.status);
             return (
               <TouchableOpacity key={report.id} style={s.reportCard} onPress={() => loadChecklist(report)}>
-                <View style={[s.reportIcon, { backgroundColor: report.type === 'move_in' ? '#EBF4FF' : '#FFFBEB' }]}>
+                <View style={[s.reportIcon, { backgroundColor: report.type === 'move_in' ? '#E3EFFC' : '#FFFBEB' }]}>
                   <Ionicons name={report.type === 'move_in' ? 'log-in-outline' : 'log-out-outline'} size={20}
                     color={report.type === 'move_in' ? BLUE : '#D97706'} />
                 </View>
@@ -566,7 +566,7 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB', gap: 8 },
   back: { padding: 4 },
   headerText: { flex: 1 },
-  title: { fontSize: 17, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 17, fontWeight: '700', color: '#0B2142' },
   subtitle: { fontSize: 13, color: '#6B7280', marginTop: 1 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },
   statusDot: { width: 7, height: 7, borderRadius: 4 },
@@ -581,12 +581,12 @@ const s = StyleSheet.create({
   reportCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 16, padding: 14, gap: 12, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
   reportIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   reportInfo: { flex: 1, gap: 2 },
-  reportTitle: { fontSize: 14, fontWeight: '600', color: '#1A1A2E' },
+  reportTitle: { fontSize: 14, fontWeight: '600', color: '#0B2142' },
   reportDate: { fontSize: 12, color: '#6B7280' },
   statusPill: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   statusPillText: { fontSize: 12, fontWeight: '600' },
   empty: { alignItems: 'center', paddingVertical: 48, gap: 10 },
-  emptyTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14, lineHeight: 20 },
   // Checklist
   checklistBody: { padding: 16, gap: 10, paddingBottom: 40 },
@@ -598,14 +598,14 @@ const s = StyleSheet.create({
   waitingText: { color: '#1E40AF', fontSize: 13, flex: 1 },
   roomCard: { backgroundColor: '#fff', borderRadius: 16, padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
   roomHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  roomLabel: { fontSize: 15, fontWeight: '600', color: '#1A1A2E' },
+  roomLabel: { fontSize: 15, fontWeight: '600', color: '#0B2142' },
   condRow: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   condBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderWidth: 1.5, borderColor: '#E5E7EB', borderRadius: 12, backgroundColor: '#F9FAFB' },
   condBtnText: { fontSize: 13, color: '#6B7280', fontWeight: '500' },
   cameraBtn: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#F3F4F6', borderWidth: 1, borderColor: '#E5E7EB', alignItems: 'center', justifyContent: 'center' },
   notesToggle: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   notesToggleText: { fontSize: 13, color: '#6B7280' },
-  notesInput: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, padding: 12, fontSize: 14, color: '#1A1A2E', backgroundColor: '#F9FAFB', minHeight: 68, textAlignVertical: 'top' },
+  notesInput: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, padding: 12, fontSize: 14, color: '#0B2142', backgroundColor: '#F9FAFB', minHeight: 68, textAlignVertical: 'top' },
   notesReadOnly: { backgroundColor: '#F9FAFB', borderRadius: 10, padding: 10, gap: 3 },
   notesReadOnlyLabel: { fontSize: 11, fontWeight: '600', color: '#9CA3AF', textTransform: 'uppercase' },
   notesReadOnlyText: { fontSize: 13, color: '#374151', lineHeight: 18 },
@@ -623,7 +623,7 @@ const s = StyleSheet.create({
   sendBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   draftBtn: { alignItems: 'center', paddingVertical: 14, borderRadius: 14, borderWidth: 1, borderColor: '#E5E7EB', backgroundColor: '#fff' },
   draftBtnText: { color: '#6B7280', fontWeight: '500', fontSize: 14 },
-  lockBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: '#10B981', borderRadius: 14, paddingVertical: 16, marginTop: 6 },
+  lockBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: '#0FBF8A', borderRadius: 14, paddingVertical: 16, marginTop: 6 },
   lockBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center' },
   fullPreview: { width: '95%', height: '80%' },

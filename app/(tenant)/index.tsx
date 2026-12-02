@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { supabase } from '@/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 type LeaseInfo = {
   address: string;
@@ -176,7 +176,7 @@ const s = StyleSheet.create({
   scroll:             { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
   greeting:           { marginBottom: 20 },
   greetSub:           { fontSize: 14, color: '#6B7280' },
-  greetName:          { fontSize: 26, fontWeight: '700', color: '#1A1A2E' },
+  greetName:          { fontSize: 26, fontWeight: '700', color: '#0B2142' },
   section:            { marginBottom: 16 },
   sectionLabel:       { fontSize: 11, fontWeight: '700', color: '#6B7280', letterSpacing: 0.6, marginBottom: 10, textTransform: 'uppercase' },
   announcementCard:   { backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FCD34D', borderRadius: 14, padding: 14, marginBottom: 8, gap: 6 },
@@ -186,7 +186,7 @@ const s = StyleSheet.create({
   card:               { backgroundColor: '#fff', borderRadius: 16, padding: 20, marginBottom: 20, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   cardLabel:          { fontSize: 11, fontWeight: '700', color: '#6B7280', letterSpacing: 0.6, marginBottom: 12, textTransform: 'uppercase' },
   leaseBox:           { gap: 4 },
-  leaseAddress:       { color: '#1A1A2E', fontWeight: '600', fontSize: 16 },
+  leaseAddress:       { color: '#0B2142', fontWeight: '600', fontSize: 16 },
   leaseCity:          { color: '#6B7280', fontSize: 14 },
   leaseRent:          { color: BLUE, fontWeight: '700', fontSize: 20, marginTop: 6 },
   landlordRow:        { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 8 },
@@ -199,6 +199,6 @@ const s = StyleSheet.create({
   quickGrid:          { flexDirection: 'row', gap: 12, marginBottom: 4 },
   quickCard:          { flex: 1, backgroundColor: '#fff', borderRadius: 16, padding: 16, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2, gap: 6 },
   quickIcon:          { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 2 },
-  quickLabel:         { fontSize: 14, fontWeight: '600', color: '#1A1A2E' },
+  quickLabel:         { fontSize: 14, fontWeight: '600', color: '#0B2142' },
   quickSub:           { fontSize: 12, color: '#6B7280' },
 });

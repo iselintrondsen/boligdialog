@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { MessageRow } from '@/lib/types';
 import { Ionicons } from '@expo/vector-icons';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 type UnitOption = { id: string; unit_number: string; address: string; unread: number };
 
@@ -201,11 +201,11 @@ const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   header: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB', zIndex: 10 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
-  title: { fontSize: 24, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   unreadBadge: { backgroundColor: '#EF4444', borderRadius: 12, paddingHorizontal: 9, paddingVertical: 3, minWidth: 24, alignItems: 'center' },
   unreadBadgeText: { color: '#fff', fontSize: 13, fontWeight: '700' },
   dropdown: { position: 'relative' },
-  dropdownInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#EBF4FF', borderWidth: 1.5, borderColor: BLUE, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14 },
+  dropdownInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#E3EFFC', borderWidth: 1.5, borderColor: BLUE, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14 },
   dropdownLeft: { flex: 1 },
   dropdownText: { fontSize: 15, color: BLUE, fontWeight: '600' },
   dropdownRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -213,10 +213,10 @@ const s = StyleSheet.create({
   dropdownBadgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   dropdownMenu: { position: 'absolute', top: 58, left: 0, right: 0, backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#E5E7EB', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, elevation: 10, overflow: 'hidden' },
   dropdownItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#F5F7FA' },
-  dropdownItemActive: { backgroundColor: '#EBF4FF' },
+  dropdownItemActive: { backgroundColor: '#E3EFFC' },
   dropdownItemLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#EF4444' },
-  dropdownItemText: { fontSize: 15, color: '#1A1A2E', fontWeight: '500' },
+  dropdownItemText: { fontSize: 15, color: '#0B2142', fontWeight: '500' },
   dropdownItemTextActive: { color: BLUE, fontWeight: '700' },
   dropdownItemSub: { fontSize: 12, color: '#9CA3AF', marginTop: 1 },
   dropdownItemRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -228,14 +228,14 @@ const s = StyleSheet.create({
   bubbleThem: { alignSelf: 'flex-start', backgroundColor: '#fff', borderBottomLeftRadius: 4, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, elevation: 1 },
   bubbleText: { fontSize: 15 },
   bubbleTextMe: { color: '#fff' },
-  bubbleTextThem: { color: '#1A1A2E' },
+  bubbleTextThem: { color: '#0B2142' },
   bubbleTime: { fontSize: 11, color: 'rgba(255,255,255,0.6)', marginTop: 4, textAlign: 'right' },
   inputRow: { flexDirection: 'row', padding: 12, gap: 8, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#E5E7EB' },
-  input: { flex: 1, backgroundColor: '#F5F7FA', borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, fontSize: 15, color: '#1A1A2E', maxHeight: 100 },
+  input: { flex: 1, backgroundColor: '#F5F7FA', borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, fontSize: 15, color: '#0B2142', maxHeight: 100 },
   sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' },
   sendBtnDisabled: { backgroundColor: '#D1D5DB' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
   emptyChat: { alignItems: 'center', paddingTop: 60 },
   emptyChatText: { color: '#9CA3AF', fontSize: 14 },

@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { supabase } from '@/lib/supabase';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 export interface UnitSheetData {
   id: string;
@@ -171,7 +171,7 @@ export function UnitDetailSheet({ unit, onClose, onRefresh, onOpenDocs, onOpenEx
             <View style={s.actionsGrid}>
               <ActionBtn icon="document-text-outline" label="Dokumenter" color="#7C3AED"
                 onPress={() => { onClose(); setTimeout(() => onOpenDocs(unit.id, unit.unit_number), 350); }} />
-              <ActionBtn icon="wallet-outline" label="Utgifter" color="#10B981"
+              <ActionBtn icon="wallet-outline" label="Utgifter" color="#0FBF8A"
                 onPress={() => { onClose(); setTimeout(() => onOpenExpenses(unit.id, unit.unit_number), 350); }} />
               <ActionBtn icon="clipboard-outline" label="Rapport" color="#F59E0B"
                 onPress={() => { onClose(); setTimeout(() => router.push({ pathname: '/(landlord)/inspection', params: { unit_id: unit.id, unit_number: unit.unit_number } } as any), 350); }} />
@@ -210,17 +210,17 @@ function ActionBtn({ icon, label, color, onPress }: { icon: string; label: strin
 const s = StyleSheet.create({
   safe:         { flex: 1, backgroundColor: '#F5F7FA' },
   header:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 14, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  title:        { fontSize: 17, fontWeight: '700', color: '#1A1A2E' },
+  title:        { fontSize: 17, fontWeight: '700', color: '#0B2142' },
   closeBtn:     { color: '#6B7280', fontSize: 16 },
   body:         { padding: 16, gap: 12, paddingBottom: 40 },
   infoCard:     { backgroundColor: '#fff', borderRadius: 16, padding: 16, gap: 10, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
   infoRow:      { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   infoLabel:    { fontSize: 14, color: '#6B7280' },
-  infoValue:    { fontSize: 15, fontWeight: '600', color: '#1A1A2E' },
+  infoValue:    { fontSize: 15, fontWeight: '600', color: '#0B2142' },
   sectionLabel: { fontSize: 12, fontWeight: '700', color: '#6B7280', letterSpacing: 0.5, marginBottom: 4, textTransform: 'uppercase' },
   tenantRow:    { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  tenantAvatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#EBF4FF', alignItems: 'center', justifyContent: 'center' },
-  tenantName:   { fontSize: 15, fontWeight: '600', color: '#1A1A2E' },
+  tenantAvatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#E3EFFC', alignItems: 'center', justifyContent: 'center' },
+  tenantName:   { fontSize: 15, fontWeight: '600', color: '#0B2142' },
   tenantEmail:  { fontSize: 13, color: '#6B7280', marginTop: 1 },
   tenantSince:  { fontSize: 12, color: '#9CA3AF', marginTop: 2 },
   invitePending:{ fontSize: 14, color: '#F59E0B', fontWeight: '500' },
@@ -229,7 +229,7 @@ const s = StyleSheet.create({
   actionsGrid:  { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   actionBtn:    { width: '47%', backgroundColor: '#fff', borderRadius: 16, padding: 16, alignItems: 'center', gap: 8, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
   actionIcon:   { width: 52, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  actionLabel:  { fontSize: 13, fontWeight: '600', color: '#1A1A2E' },
+  actionLabel:  { fontSize: 13, fontWeight: '600', color: '#0B2142' },
   deleteBtn:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 8, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: '#FECACA', backgroundColor: '#FEF2F2' },
   deleteBtnText:{ color: '#EF4444', fontWeight: '500', fontSize: 14 },
 });

@@ -16,7 +16,7 @@ const LogoBg = () => (
   </View>
 );
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 const GRAY = '#6B7280';
 
 export default function LandlordLayout() {

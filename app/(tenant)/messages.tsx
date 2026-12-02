@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { MessageRow } from '@/lib/types';
 import { Ionicons } from '@expo/vector-icons';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 export default function TenantMessagesScreen() {
   const { user } = useAuthStore();
@@ -100,21 +100,21 @@ export default function TenantMessagesScreen() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   header: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  title: { fontSize: 24, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   list: { padding: 16, gap: 8 },
   bubble: { maxWidth: '80%', borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10 },
   bubbleMe: { alignSelf: 'flex-end', backgroundColor: BLUE, borderBottomRightRadius: 4 },
   bubbleThem: { alignSelf: 'flex-start', backgroundColor: '#fff', borderBottomLeftRadius: 4, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, elevation: 1 },
   bubbleText: { fontSize: 15 },
   bubbleTextMe: { color: '#fff' },
-  bubbleTextThem: { color: '#1A1A2E' },
+  bubbleTextThem: { color: '#0B2142' },
   bubbleTime: { fontSize: 11, color: 'rgba(255,255,255,0.6)', marginTop: 4, textAlign: 'right' },
   inputRow: { flexDirection: 'row', padding: 12, gap: 8, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#E5E7EB' },
-  input: { flex: 1, backgroundColor: '#F5F7FA', borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, fontSize: 15, color: '#1A1A2E', maxHeight: 100 },
+  input: { flex: 1, backgroundColor: '#F5F7FA', borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, fontSize: 15, color: '#0B2142', maxHeight: 100 },
   sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' },
   sendBtnDisabled: { backgroundColor: '#D1D5DB' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
   emptyChat: { alignItems: 'center', paddingTop: 60 },
   emptyChatText: { color: '#9CA3AF', fontSize: 14 },

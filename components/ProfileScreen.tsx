@@ -7,7 +7,7 @@ import { useAuthStore } from '@/stores/authStore';
 import * as SecureStore from 'expo-secure-store';
 import { syncPushToken } from '@/lib/notifications';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 const VERSION = '1.0.0';
 
 const PRIVACY_POLICY = `Sist oppdatert: 3. juni 2026
@@ -185,7 +185,7 @@ export function ProfileScreen({ role, stats }: Props) {
         <View style={s.section}>
           <View style={s.row}>
             <View style={s.rowLeft}>
-              <View style={[s.rowIcon, { backgroundColor: '#EBF4FF' }]}>
+              <View style={[s.rowIcon, { backgroundColor: '#E3EFFC' }]}>
                 <Ionicons name="notifications-outline" size={18} color={BLUE} />
               </View>
               <Text style={s.rowLabel}>Varslinger</Text>
@@ -199,7 +199,7 @@ export function ProfileScreen({ role, stats }: Props) {
           <TouchableOpacity style={s.row} onPress={handleResetPassword} disabled={sendingReset}>
             <View style={s.rowLeft}>
               <View style={[s.rowIcon, { backgroundColor: '#F0FDF4' }]}>
-                <Ionicons name="lock-closed-outline" size={18} color="#10B981" />
+                <Ionicons name="lock-closed-outline" size={18} color="#0FBF8A" />
               </View>
               <Text style={s.rowLabel}>Bytt passord</Text>
             </View>
@@ -298,25 +298,25 @@ export function ProfileScreen({ role, stats }: Props) {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   scroll: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
-  title: { fontSize: 24, fontWeight: '700', color: '#1A1A2E', marginBottom: 20 },
+  title: { fontSize: 24, fontWeight: '700', color: '#0B2142', marginBottom: 20 },
   avatarCard: { backgroundColor: '#fff', borderRadius: 20, padding: 24, alignItems: 'center', marginBottom: 16, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   gearBtn: { position: 'absolute', top: 16, right: 16, padding: 4 },
   avatar: { width: 80, height: 80, borderRadius: 40, backgroundColor: '#D5E8F0', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   avatarText: { fontSize: 32, fontWeight: '700', color: BLUE },
-  name: { fontSize: 20, fontWeight: '700', color: '#1A1A2E' },
+  name: { fontSize: 20, fontWeight: '700', color: '#0B2142' },
   email: { fontSize: 14, color: '#6B7280', marginTop: 2 },
-  badge: { marginTop: 10, backgroundColor: '#EBF4FF', paddingHorizontal: 14, paddingVertical: 5, borderRadius: 20 },
+  badge: { marginTop: 10, backgroundColor: '#E3EFFC', paddingHorizontal: 14, paddingVertical: 5, borderRadius: 20 },
   badgeText: { color: BLUE, fontSize: 12, fontWeight: '600' },
   statsRow: { flexDirection: 'row', gap: 10, marginBottom: 20 },
   statCard: { flex: 1, backgroundColor: '#fff', borderRadius: 16, padding: 14, alignItems: 'center', gap: 6, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 6, elevation: 2 },
-  statValue: { fontSize: 22, fontWeight: '700', color: '#1A1A2E' },
+  statValue: { fontSize: 22, fontWeight: '700', color: '#0B2142' },
   statLabel: { fontSize: 11, color: '#6B7280', textAlign: 'center' },
   sectionLabel: { fontSize: 11, fontWeight: '600', color: '#9CA3AF', letterSpacing: 0.8, marginBottom: 8, marginLeft: 4 },
   section: { backgroundColor: '#fff', borderRadius: 16, marginBottom: 20, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14 },
   rowLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowIcon: { width: 34, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
-  rowLabel: { fontSize: 15, color: '#1A1A2E' },
+  rowLabel: { fontSize: 15, color: '#0B2142' },
   rowValue: { fontSize: 13, color: '#6B7280' },
   divider: { height: 1, backgroundColor: '#F5F7FA', marginLeft: 62 },
   signOutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA', borderRadius: 16, padding: 16, marginTop: 4 },
@@ -325,13 +325,13 @@ const s = StyleSheet.create({
   deleteText: { color: '#9CA3AF', fontSize: 14, textDecorationLine: 'underline' },
   modal: { flex: 1, backgroundColor: '#fff' },
   modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  modalTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
+  modalTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
   cancel: { color: '#6B7280', fontSize: 16 },
   closeBtn: { width: 60, alignItems: 'flex-end' },
   save: { color: BLUE, fontSize: 16, fontWeight: '600' },
   modalBody: { padding: 20, gap: 8 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142' },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
   privacyBody: { padding: 24 },
   privacyText: { fontSize: 14, color: '#374151', lineHeight: 22 },
 });

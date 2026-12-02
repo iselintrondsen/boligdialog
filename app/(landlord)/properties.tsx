@@ -7,7 +7,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { BuildingIcon } from '@/components/Icon';
 import { PropertyRow } from '@/lib/types';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 export default function LandlordPropertiesScreen() {
   const { user } = useAuthStore();
@@ -140,26 +140,26 @@ if (!error && data) setProperties(data as PropertyRow[]);
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 0, paddingBottom: 16 },
-  title: { fontSize: 24, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   addBtn: { backgroundColor: BLUE, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   addBtnText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   list: { padding: 20, gap: 12 },
   card: { backgroundColor: '#fff', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
-  cardIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#EBF4FF', alignItems: 'center', justifyContent: 'center' },
+  cardIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#E3EFFC', alignItems: 'center', justifyContent: 'center' },
   cardText: { flex: 1 },
-  cardAddress: { fontWeight: '600', color: '#1A1A2E', fontSize: 16 },
+  cardAddress: { fontWeight: '600', color: '#0B2142', fontSize: 16 },
   cardCity: { color: '#6B7280', fontSize: 13, marginTop: 2 },
   arrow: { fontSize: 20, color: '#9CA3AF' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
   modal: { flex: 1, backgroundColor: '#fff' },
   modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  modalTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
+  modalTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
   cancel: { color: '#6B7280', fontSize: 16 },
   save: { color: BLUE, fontSize: 16, fontWeight: '600' },
   modalBody: { padding: 20, gap: 16 },
   field: { gap: 6 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142' },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
 });

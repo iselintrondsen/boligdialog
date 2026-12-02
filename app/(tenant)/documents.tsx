@@ -9,12 +9,12 @@ import { uploadToStorage } from '@/lib/uploadFile';
 import { useAuthStore } from '@/stores/authStore';
 import { DocumentRow, DocumentCategory } from '@/lib/types';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const CATEGORIES: { key: DocumentCategory; label: string; icon: string; color: string }[] = [
-  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline', color: '#1A56A0' },
+  { key: 'contract',  label: 'Kontrakt',   icon: 'document-text-outline', color: '#0069E0' },
   { key: 'rules',     label: 'Husregler',  icon: 'list-outline',           color: '#7C3AED' },
-  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline',        color: '#10B981' },
+  { key: 'receipt',   label: 'Kvittering', icon: 'receipt-outline',        color: '#0FBF8A' },
   { key: 'other',     label: 'Annet',      icon: 'attach-outline',         color: '#6B7280' },
 ];
 
@@ -232,27 +232,27 @@ const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   list: { padding: 20, gap: 12 },
   listHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
-  sectionTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
+  sectionTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
   uploadBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: BLUE, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   uploadBtnText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   card: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 16, padding: 14, gap: 12, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   iconWrap: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   cardInfo: { flex: 1, gap: 3 },
-  cardName: { fontSize: 14, fontWeight: '600', color: '#1A1A2E' },
+  cardName: { fontSize: 14, fontWeight: '600', color: '#0B2142' },
   cardMeta: { fontSize: 12, color: '#6B7280' },
   deleteBtn: { padding: 6 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14, lineHeight: 20 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 4 },
   sheetHandle: { width: 40, height: 4, backgroundColor: '#E5E7EB', borderRadius: 2, alignSelf: 'center', marginBottom: 12 },
-  sheetTitle: { fontSize: 17, fontWeight: '700', color: '#1A1A2E', marginBottom: 4 },
+  sheetTitle: { fontSize: 17, fontWeight: '700', color: '#0B2142', marginBottom: 4 },
   sheetFile: { fontSize: 13, color: '#6B7280', marginBottom: 12 },
   catList: { gap: 8 },
   catRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#F9FAFB', borderRadius: 14, padding: 14 },
   catIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  catLabel: { flex: 1, fontSize: 15, fontWeight: '500', color: '#1A1A2E' },
+  catLabel: { flex: 1, fontSize: 15, fontWeight: '500', color: '#0B2142' },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center' },
   previewImg: { width: '95%', height: '80%' },
   closePreview: { position: 'absolute', top: 56, right: 20 },

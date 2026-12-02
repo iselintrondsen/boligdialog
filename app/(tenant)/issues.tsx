@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { IssueRow } from '@/lib/types';
 import { Ionicons } from '@expo/vector-icons';
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const CATEGORIES = [
   { value: 'plumbing', label: 'Rør/vann' },
@@ -18,7 +18,7 @@ const CATEGORIES = [
 const STATUS_MAP = {
   open: { label: 'Åpen', color: '#EF4444', bg: '#FEF2F2' },
   in_progress: { label: 'Under behandling', color: '#F59E0B', bg: '#FFFBEB' },
-  resolved: { label: 'Løst', color: '#10B981', bg: '#F0FDF4' },
+  resolved: { label: 'Løst', color: '#0FBF8A', bg: '#F0FDF4' },
 };
 
 export default function TenantIssuesScreen() {
@@ -146,33 +146,33 @@ export default function TenantIssuesScreen() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 0, paddingBottom: 16 },
-  title: { fontSize: 24, fontWeight: '700', color: '#1A1A2E' },
+  title: { fontSize: 24, fontWeight: '700', color: '#0B2142' },
   addBtn: { backgroundColor: BLUE, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 },
   addBtnText: { color: '#fff', fontWeight: '600', fontSize: 14 },
   list: { padding: 20, gap: 12 },
   card: { backgroundColor: '#fff', borderRadius: 16, padding: 16, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2, gap: 8 },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  cardTitle: { fontSize: 15, fontWeight: '600', color: '#1A1A2E', flex: 1 },
+  cardTitle: { fontSize: 15, fontWeight: '600', color: '#0B2142', flex: 1 },
   badge: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { fontSize: 12, fontWeight: '600' },
   cardDesc: { color: '#6B7280', fontSize: 13 },
   cardBottom: { flexDirection: 'row', justifyContent: 'space-between' },
   cardMeta: { color: '#9CA3AF', fontSize: 12 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14 },
   modal: { flex: 1, backgroundColor: '#fff' },
   modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  modalTitle: { fontSize: 17, fontWeight: '600', color: '#1A1A2E' },
+  modalTitle: { fontSize: 17, fontWeight: '600', color: '#0B2142' },
   cancel: { color: '#6B7280', fontSize: 16 },
   save: { color: BLUE, fontSize: 16, fontWeight: '600' },
   modalBody: { padding: 20, gap: 16 },
   field: { gap: 6 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E' },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142' },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 13, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
   catRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   catBtn: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#F5F7FA' },
-  catBtnActive: { borderColor: BLUE, backgroundColor: '#EBF4FF' },
+  catBtnActive: { borderColor: BLUE, backgroundColor: '#E3EFFC' },
   catText: { color: '#6B7280', fontSize: 14 },
   catTextActive: { color: BLUE, fontWeight: '600' },
 });

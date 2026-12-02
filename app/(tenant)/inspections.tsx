@@ -16,7 +16,7 @@ import {
 
 
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 
 const ROOMS: { key: InspectionItemCategory; label: string; icon: string }[] = [
   { key: 'kitchen',  label: 'Kjøkken',  icon: 'restaurant-outline' },
@@ -27,7 +27,7 @@ const ROOMS: { key: InspectionItemCategory; label: string; icon: string }[] = [
 ];
 
 const CONDITIONS: { key: InspectionItemCondition; label: string; color: string; bg: string }[] = [
-  { key: 'good', label: 'Bra',    color: '#10B981', bg: '#ECFDF5' },
+  { key: 'good', label: 'Bra',    color: '#0FBF8A', bg: '#ECFDF5' },
   { key: 'fair', label: 'Ok',     color: '#F59E0B', bg: '#FFFBEB' },
   { key: 'poor', label: 'Dårlig', color: '#EF4444', bg: '#FEF2F2' },
 ];
@@ -200,7 +200,7 @@ export default function TenantInspectionsScreen() {
   const statusInfo = (status: string) => ({
     sent_to_tenant:   { label: 'Trenger din signatur', color: '#3B82F6' },
     tenant_responded: { label: 'Signert – venter utleier', color: '#F59E0B' },
-    locked:           { label: 'Ferdig og låst',           color: '#10B981' },
+    locked:           { label: 'Ferdig og låst',           color: '#0FBF8A' },
   }[status] ?? { label: status, color: '#6B7280' });
 
   if (loading) return <ActivityIndicator style={{ flex: 1 }} color={BLUE} />;
@@ -249,7 +249,7 @@ export default function TenantInspectionsScreen() {
 
             {isLocked && (
               <View style={s.lockedBanner}>
-                <Ionicons name="lock-closed" size={18} color="#10B981" />
+                <Ionicons name="lock-closed" size={18} color="#0FBF8A" />
                 <Text style={s.lockedBannerText}>Rapporten er låst og ferdigstilt av begge parter.</Text>
               </View>
             )}
@@ -401,7 +401,7 @@ export default function TenantInspectionsScreen() {
             return (
               <TouchableOpacity key={report.id} style={[s.reportCard, needsAction && s.reportCardHighlight]}
                 onPress={() => openReport(report)}>
-                <View style={[s.reportIcon, { backgroundColor: report.type === 'move_in' ? '#EBF4FF' : '#FFFBEB' }]}>
+                <View style={[s.reportIcon, { backgroundColor: report.type === 'move_in' ? '#E3EFFC' : '#FFFBEB' }]}>
                   <Ionicons name={report.type === 'move_in' ? 'log-in-outline' : 'log-out-outline'} size={20}
                     color={report.type === 'move_in' ? BLUE : '#D97706'} />
                 </View>
@@ -426,19 +426,19 @@ const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F5F7FA' },
   detailHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB', gap: 8 },
   back: { padding: 4 },
-  detailTitle: { fontSize: 17, fontWeight: '700', color: '#1A1A2E' },
+  detailTitle: { fontSize: 17, fontWeight: '700', color: '#0B2142' },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },
   statusDot: { width: 7, height: 7, borderRadius: 4 },
   statusLabel: { fontSize: 12, fontWeight: '600' },
   listBody: { padding: 20, gap: 12 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, gap: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#1A1A2E' },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: '#0B2142' },
   emptySub: { color: '#6B7280', textAlign: 'center', fontSize: 14, lineHeight: 20 },
   reportCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 16, padding: 16, gap: 12, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   reportCardHighlight: { borderWidth: 1.5, borderColor: '#BFDBFE' },
   reportIcon: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   reportInfo: { flex: 1, gap: 2 },
-  reportTitle: { fontSize: 15, fontWeight: '600', color: '#1A1A2E' },
+  reportTitle: { fontSize: 15, fontWeight: '600', color: '#0B2142' },
   reportDate: { fontSize: 12, color: '#6B7280' },
   statusPill: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   statusPillText: { fontSize: 12, fontWeight: '600' },
@@ -452,7 +452,7 @@ const s = StyleSheet.create({
   waitingText: { color: '#92400E', fontSize: 13, flex: 1 },
   roomCard: { backgroundColor: '#fff', borderRadius: 16, padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
   roomHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  roomLabel: { fontSize: 15, fontWeight: '600', color: '#1A1A2E', flex: 1 },
+  roomLabel: { fontSize: 15, fontWeight: '600', color: '#0B2142', flex: 1 },
   condBadge: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
   condBadgeText: { fontSize: 12, fontWeight: '700' },
   landlordNotes: { backgroundColor: '#F9FAFB', borderRadius: 10, padding: 10, gap: 2 },
@@ -463,7 +463,7 @@ const s = StyleSheet.create({
   commentToggle: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   commentToggleText: { flex: 1, fontSize: 13, color: '#9CA3AF' },
   inlineCameraBtn: { width: 32, height: 32, borderRadius: 8, backgroundColor: '#F3F4F6', alignItems: 'center', justifyContent: 'center' },
-  commentInput: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, padding: 12, fontSize: 14, color: '#1A1A2E', backgroundColor: '#F9FAFB', minHeight: 68, textAlignVertical: 'top' },
+  commentInput: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, padding: 12, fontSize: 14, color: '#0B2142', backgroundColor: '#F9FAFB', minHeight: 68, textAlignVertical: 'top' },
   newPhotoWrap: { position: 'relative', alignSelf: 'flex-start' },
   removePhotoBtn: { position: 'absolute', top: -6, right: 2 },
   tenantFeedbackReadOnly: { backgroundColor: '#F5F3FF', borderRadius: 12, padding: 12, gap: 4, borderWidth: 1, borderColor: '#DDD6FE' },

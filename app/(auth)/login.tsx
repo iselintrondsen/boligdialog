@@ -81,7 +81,7 @@ export default function LoginScreen() {
   );
 }
 
-const BLUE = '#1A56A0';
+const BLUE = '#0069E0';
 const s = StyleSheet.create({
   flex: { flex: 1, backgroundColor: '#fff' },
   scroll: { flexGrow: 1 },
@@ -90,8 +90,8 @@ const s = StyleSheet.create({
   logoImg: { width: '100%', height: 220, marginBottom: 0 },
   subtitle: { fontSize: 16, color: '#6B7280', marginTop: 4 },
   form: { gap: 16 },
-  label: { fontSize: 14, fontWeight: '500', color: '#1A1A2E', marginBottom: 6 },
-  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: '#1A1A2E', backgroundColor: '#F5F7FA' },
+  label: { fontSize: 14, fontWeight: '500', color: '#0B2142', marginBottom: 6 },
+  input: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: '#0B2142', backgroundColor: '#F5F7FA' },
   error: { color: '#EF4444', fontSize: 13, marginTop: 4 },
   forgotWrap: { alignSelf: 'flex-end' },
   link: { color: BLUE, fontWeight: '500' },
