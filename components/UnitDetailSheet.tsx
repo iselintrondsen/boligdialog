@@ -169,14 +169,14 @@ export function UnitDetailSheet({ unit, onClose, onRefresh, onOpenDocs, onOpenEx
             {/* Handlinger */}
             <Text style={s.actionsLabel}>Handlinger</Text>
             <View style={s.actionsGrid}>
-              <ActionBtn icon="document-text-outline" label="Dokumenter" color="#7C3AED"
+              <ActionBtn icon="document-text-outline" label="Dokumenter"
                 onPress={() => { onClose(); setTimeout(() => onOpenDocs(unit.id, unit.unit_number), 350); }} />
-              <ActionBtn icon="wallet-outline" label="Utgifter" color="#0FBF8A"
+              <ActionBtn icon="wallet-outline" label="Utgifter"
                 onPress={() => { onClose(); setTimeout(() => onOpenExpenses(unit.id, unit.unit_number), 350); }} />
-              <ActionBtn icon="clipboard-outline" label="Rapport" color="#F59E0B"
+              <ActionBtn icon="clipboard-outline" label="Rapport"
                 onPress={() => { onClose(); setTimeout(() => router.push({ pathname: '/(landlord)/inspection', params: { unit_id: unit.id, unit_number: unit.unit_number } } as any), 350); }} />
               {!hasActiveTenant && (
-                <ActionBtn icon="mail-outline" label="Inviter" color={BLUE} onPress={sendInvite} />
+                <ActionBtn icon="mail-outline" label="Inviter" onPress={sendInvite} />
               )}
               {hasActiveTenant && (
                 <ActionBtn icon="person-remove-outline" label="Avslutt leie" color="#EF4444" onPress={handleEndLease} />
@@ -196,11 +196,11 @@ export function UnitDetailSheet({ unit, onClose, onRefresh, onOpenDocs, onOpenEx
   );
 }
 
-function ActionBtn({ icon, label, color, onPress }: { icon: string; label: string; color: string; onPress: () => void }) {
+function ActionBtn({ icon, label, color, onPress }: { icon: string; label: string; color?: string; onPress: () => void }) {
   return (
     <TouchableOpacity style={s.actionBtn} onPress={onPress}>
-      <View style={[s.actionIcon, { backgroundColor: color + '18' }]}>
-        <Ionicons name={icon as any} size={26} color={color} />
+      <View style={[s.actionIcon, color ? { backgroundColor: color + '18' } : null]}>
+        <Ionicons name={icon as any} size={26} color={color ?? '#fff'} />
       </View>
       <Text style={s.actionLabel}>{label}</Text>
     </TouchableOpacity>
@@ -228,7 +228,7 @@ const s = StyleSheet.create({
   actionsLabel: { fontSize: 13, fontWeight: '700', color: '#6B7280', letterSpacing: 0.5, textTransform: 'uppercase', marginTop: 4 },
   actionsGrid:  { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   actionBtn:    { width: '47%', backgroundColor: '#fff', borderRadius: 16, padding: 16, alignItems: 'center', gap: 8, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
-  actionIcon:   { width: 52, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  actionIcon:   { width: 52, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B2142' },
   actionLabel:  { fontSize: 13, fontWeight: '600', color: '#0B2142' },
   deleteBtn:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 8, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: '#FECACA', backgroundColor: '#FEF2F2' },
   deleteBtnText:{ color: '#EF4444', fontWeight: '500', fontSize: 14 },
