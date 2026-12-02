@@ -104,6 +104,9 @@ export default function PropertyDetailScreen() {
   const [expUnitId, setExpUnitId]   = useState('');
   const [expUnitNum, setExpUnitNum] = useState('');
 
+  // Enheten vi kom fra når vi åpnet dokumenter/utgifter fra enhetskortet,
+  // slik at vi kan gå tilbake dit når den underliggende modalen lukkes.
+  const [reopenUnitId, setReopenUnitId] = useState<string | null>(null);
 
   const fetchData = useCallback(async () => {
     if (!id) return;
@@ -447,14 +450,19 @@ export default function PropertyDetailScreen() {
         unit={selectedUnit}
         onClose={() => setSelectedUnit(null)}
         onRefresh={fetchData}
-        onOpenDocs={(id, num) => { setDocsUnitId(id); setDocsUnitNum(num); setShowDocsModal(true); }}
-        onOpenExpenses={(id, num) => { setExpUnitId(id); setExpUnitNum(num); setShowExpensesModal2(true); }}
+        onOpenDocs={(id, num) => { setReopenUnitId(id); setDocsUnitId(id); setDocsUnitNum(num); setShowDocsModal(true); }}
+        onOpenExpenses={(id, num) => { setReopenUnitId(id); setExpUnitId(id); setExpUnitNum(num); setShowExpensesModal2(true); }}
       />
 
       {/* Docs modal */}
       <DocsModal
         visible={showDocsModal}
-        onClose={() => setShowDocsModal(false)}
+        onClose={() => {
+          setShowDocsModal(false);
+          const unit = units.find(u => u.id === reopenUnitId);
+          setReopenUnitId(null);
+          if (unit) setTimeout(() => openUnitDetail(unit), 350);
+        }}
         unitId={docsUnitId}
         unitNumber={docsUnitNum}
       />
@@ -462,7 +470,12 @@ export default function PropertyDetailScreen() {
       {/* Expenses modal */}
       <ExpensesModal
         visible={showExpensesModal2}
-        onClose={() => setShowExpensesModal2(false)}
+        onClose={() => {
+          setShowExpensesModal2(false);
+          const unit = units.find(u => u.id === reopenUnitId);
+          setReopenUnitId(null);
+          if (unit) setTimeout(() => openUnitDetail(unit), 350);
+        }}
         unitId={expUnitId}
         unitNumber={expUnitNum}
       />
