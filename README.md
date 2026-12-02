@@ -1,8 +1,8 @@
 # BoligDialog
 
-🚧 **Under utvikling** — ikke publisert ennå
+🚧 **Under utvikling**, ikke publisert ennå
 
-Norsk mobil-app som samler all kommunikasjon mellom utleier og leietaker på ett sted — meldinger, feilmeldinger, dokumenter, rapporter og leiehistorikk, med sanntidsoppdateringer.
+Norsk mobil-app som samler all kommunikasjon mellom utleier og leietaker på ett sted: meldinger, feilmeldinger, dokumenter, rapporter og leiehistorikk, med sanntidsoppdateringer.
 
 ---
 
@@ -28,7 +28,7 @@ Norsk mobil-app som samler all kommunikasjon mellom utleier og leietaker på ett
 
 ## Om prosjektet
 
-BoligDialog løser et konkret problem for private utleiere: kommunikasjon med leietakere er i dag spredt over SMS, e-post og løse Word-dokumenter. Appen samler det i to skreddersydde grensesnitt — ett for utleier, ett for leietaker — bygget rundt de samme dataene i sanntid.
+BoligDialog løser et konkret problem for private utleiere: kommunikasjon med leietakere er i dag spredt over SMS, e-post og løse Word-dokumenter. Appen samler det i to skreddersydde grensesnitt (ett for utleier, ett for leietaker) bygget rundt de samme dataene i sanntid.
 
 **Utleier** får oversikt over alle eiendommer og enheter, kan invitere leietakere med en kode, følge opp feilmeldinger med statusflyt, chatte per enhet, og gjennomføre inn-/utflyttingsrapporter med bilder og signering.
 
@@ -87,9 +87,9 @@ BoligDialog løser et konkret problem for private utleiere: kommunikasjon med le
 ```
 boligdialog/
 ├── app/
-│   ├── _layout.tsx              # Root layout — auth-guard, splash, routing
+│   ├── _layout.tsx              # Root layout: auth-guard, splash, routing
 │   ├── (auth)/                  # Login, registrering, glemt passord
-│   ├── invite/[token].tsx       # Invitasjonsaksept — oppretter lease
+│   ├── invite/[token].tsx       # Invitasjonsaksept: oppretter lease
 │   ├── (landlord)/
 │   │   ├── _layout.tsx          # Tab-navigator (5 tabs) + unread-badge
 │   │   ├── index.tsx            # Dashboard
@@ -131,7 +131,7 @@ boligdialog/
 
 - Node.js 18+
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- [EAS CLI](https://docs.expo.dev/eas/) — `npm install -g eas-cli`
+- [EAS CLI](https://docs.expo.dev/eas/): `npm install -g eas-cli`
 - Supabase-prosjekt (se [supabase.com](https://supabase.com))
 - Apple Developer-konto (for TestFlight/App Store)
 - iOS Simulator / Android Emulator, eller Expo Go på fysisk enhet
@@ -183,7 +183,7 @@ Logg inn og koble til Expo-prosjektet:
 
 ```bash
 eas login
-eas init   # første gang — oppretter prosjekt-ID på expo.dev
+eas init   # første gang, oppretter prosjekt-ID på expo.dev
 ```
 
 Legg til miljøvariabler som EAS Secrets (gjøres én gang):
@@ -244,4 +244,4 @@ Appen krever to miljøvariabler via `EXPO_PUBLIC_`-prefiks. Sensitiv konfigurasj
 
 ## Lisens
 
-Privat prosjekt — alle rettigheter forbeholdt.
+Privat prosjekt, alle rettigheter forbeholdt.
