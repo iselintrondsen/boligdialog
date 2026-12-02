@@ -283,16 +283,17 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;
     }
     .feature-card {
-      background: #fff; border-radius: 20px; padding: 28px;
+      background: #fff; border-radius: 10px; padding: 28px;
       border: 1px solid var(--gray-light);
       transition: transform .25s, box-shadow .25s;
     }
     .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.08); }
     .feature-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+      width: 48px; height: 48px; border-radius: 8px;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
     }
-    .feature-icon ion-icon { font-size: 24px; }
+    .feature-icon ion-icon { font-size: 22px; color: #fff; }
     .feature-card h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
     .feature-card p { color: var(--gray); font-size: 14px; line-height: 1.65; }
 
@@ -727,50 +728,50 @@
   </div>
   <div class="features-grid">
     <div class="feature-card">
-      <div class="feature-icon" style="background:#EBF4FF;">
-        <ion-icon name="business-outline" style="color:var(--blue)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="business-outline"></ion-icon>
       </div>
       <h3>Eiendomsadministrasjon</h3>
       <p>Hold oversikt over alle eiendommer og enheter. Se status, leietaker og leieinntekter på ett sted.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#ECFDF5;">
-        <ion-icon name="clipboard-outline" style="color:var(--green)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="clipboard-outline"></ion-icon>
       </div>
       <h3>Inn- og utflyttingsrapporter</h3>
       <p>Ta bilder rom for rom, vurder tilstand og send rapporten til leietaker for digital signering. Begge parter sikret.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#FFFBEB;">
-        <ion-icon name="wallet-outline" style="color:var(--amber)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="wallet-outline"></ion-icon>
       </div>
       <h3>Utgiftssporing per enhet</h3>
       <p>Registrer vedlikehold, reparasjoner og forsikring. Full oversikt over hva hver enhet faktisk koster.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#FEF3C7;">
-        <ion-icon name="megaphone-outline" style="color:#D97706"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="megaphone-outline"></ion-icon>
       </div>
       <h3>Fellesvarsler til alle</h3>
       <p>Send et varsel til alle leietakere i en eiendom med ett trykk. Perfekt for planlagte arbeider.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#F5F3FF;">
-        <ion-icon name="document-text-outline" style="color:var(--purple)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="document-text-outline"></ion-icon>
       </div>
       <h3>Dokumentdeling</h3>
       <p>Del kontrakter, husregler og kvitteringer direkte i appen. Alltid tilgjengelig for begge parter.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#FEF2F2;">
-        <ion-icon name="construct-outline" style="color:var(--red)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="construct-outline"></ion-icon>
       </div>
       <h3>Feilmeldingshåndtering</h3>
       <p>Motta feilmeldinger fra leietaker, oppdater status og hold begge parter informert underveis.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#F0FDF4;">
-        <ion-icon name="time-outline" style="color:var(--green)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="time-outline"></ion-icon>
       </div>
       <h3>Leiehistorikk per enhet</h3>
       <p>Se alle tidligere og aktive leieforhold per enhet, med navn, periode og varighet. Alltid tilgjengelig, selv etter utflytting.</p>
@@ -956,43 +957,43 @@
   </div>
   <div class="features-grid">
     <div class="feature-card">
-      <div class="feature-icon" style="background:#EBF4FF;">
-        <ion-icon name="chatbubble-outline" style="color:var(--blue)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="chatbubble-outline"></ion-icon>
       </div>
       <h3>Direkte dialog med utleier</h3>
       <p>Chat direkte i appen. Ingen SMS, ingen e-post. Alt loggføres automatisk og er alltid søkbart.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#FEF2F2;">
-        <ion-icon name="construct-outline" style="color:var(--red)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="construct-outline"></ion-icon>
       </div>
       <h3>Rapporter feil enkelt</h3>
       <p>Ta et bilde, beskriv problemet og send. Følg status fra åpen til løst, alt i appen.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#ECFDF5;">
-        <ion-icon name="clipboard-outline" style="color:var(--green)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="clipboard-outline"></ion-icon>
       </div>
       <h3>Signer rapporter digitalt</h3>
       <p>Gjennomgå innflyttingsrapporten, legg til egne kommentarer og signer digitalt på sekunder.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#F5F3FF;">
-        <ion-icon name="document-text-outline" style="color:var(--purple)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="document-text-outline"></ion-icon>
       </div>
       <h3>Dine dokumenter</h3>
       <p>Leiekontrakt, husregler og kvitteringer: alltid tilgjengelig, aldri borte i en gammel e-post.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#FFFBEB;">
-        <ion-icon name="megaphone-outline" style="color:var(--amber)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="megaphone-outline"></ion-icon>
       </div>
       <h3>Varsler fra utleier</h3>
       <p>Få beskjed om planlagte arbeider, stengt vann og annen viktig informasjon direkte i appen.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon" style="background:#EBF4FF;">
-        <ion-icon name="home-outline" style="color:var(--blue)"></ion-icon>
+      <div class="feature-icon">
+        <ion-icon name="home-outline"></ion-icon>
       </div>
       <h3>Oversikt over leieforholdet</h3>
       <p>Se leiestart, månedlig leie og detaljer om enheten din, samlet på hjemskjermen.</p>
