@@ -439,10 +439,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">
-    <img src="assets/transperant-icon2-cropped.png" alt="BoligDialog" />
-  </a>
-  <div class="nav-links">
+  <div class="nav-links" style="margin-left:auto;">
     <a href="#utleier">Funksjoner</a>
     <a href="#howitworks">Slik fungerer det</a>
     <a href="#utleier">Utleier</a>
@@ -451,19 +448,25 @@
   </div>
 </nav>
 
+<!-- Flytende logo som dukker opp ved scroll og fungerer som "til toppen" -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Til toppen"
+  style="position:fixed;top:14px;left:24px;z-index:200;background:#fff;border:1px solid var(--gray-light);border-radius:12px;padding:5px 14px 5px 8px;display:flex;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.1);opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;">
+  <img src="assets/transperant-icon2-cropped.png" alt="BoligDialog" style="height:38px;" />
+</button>
+
 <!-- HERO -->
 <section class="hero">
 
   <!-- LEFT: text -->
   <div class="hero-left">
-    <h1>Eiendommen din.<br /><em>Kontroll. Trygghet. Dialog.</em></h1>
+    <img src="assets/transperant-icon2-cropped.png" alt="BoligDialog" style="width:230px;margin-bottom:28px;" />
     <p>BoligDialog samler all kommunikasjon mellom utleier og leietaker på ett sted: meldinger, feilmeldinger, dokumenter og rapporter.</p>
     <div class="hero-buttons">
-      <a href="#cta" class="btn-primary">
+      <a href="#cta" class="btn-primary" style="width:300px;justify-content:center;">
         <ion-icon name="logo-apple"></ion-icon>
         Last ned for iOS
       </a>
-      <a href="#cta" class="btn-secondary">
+      <a href="#cta" class="btn-secondary" style="width:300px;justify-content:center;">
         <ion-icon name="logo-android" style="color:var(--green)"></ion-icon>
         Last ned for Android
       </a>
@@ -1364,6 +1367,13 @@
 </div>
 
 <script>
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    const show = window.scrollY > 500;
+    backToTopBtn.style.opacity = show ? '1' : '0';
+    backToTopBtn.style.pointerEvents = show ? 'auto' : 'none';
+  });
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
