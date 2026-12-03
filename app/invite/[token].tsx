@@ -13,15 +13,12 @@ type InviteData = {
   unit_id: string;
   email: string;
   status: string;
-  units: {
-    unit_number: string;
-    monthly_rent: number | null;
-    properties: {
-      address: string;
-      city: string;
-      postal_code: string;
-    };
-  };
+  expires_at: string;
+  unit_number: string;
+  monthly_rent: number | null;
+  address: string;
+  city: string;
+  postal_code: string;
 };
 
 export default function InviteScreen() {
@@ -39,17 +36,8 @@ export default function InviteScreen() {
 
   useEffect(() => {
     const fetchInvite = async () => {
-      const { data, error } = await supabase
-        .from('invitations')
-        .select(`
-          id, unit_id, email, status, expires_at,
-          units (
-            unit_number, monthly_rent,
-            properties ( address, city, postal_code )
-          )
-        `)
-        .eq('token', token)
-        .maybeSingle() as any;
+      const { data, error } = await (supabase.rpc as any)('get_invite_preview', { p_token: token })
+        .maybeSingle();
 
       if (error || !data) {
         setError('Ugyldig eller utløpt invitasjonslenke.');
@@ -162,11 +150,11 @@ export default function InviteScreen() {
             <Text style={s.title}>Du er invitert!</Text>
             <Text style={s.subtitle}>Godta invitasjonen for å koble deg til:</Text>
             <View style={s.detailCard}>
-              <Text style={s.detailAddress}>{invite?.units.properties.address}</Text>
-              <Text style={s.detailCity}>{invite?.units.properties.postal_code} {invite?.units.properties.city}</Text>
-              <Text style={s.detailUnit}>Enhet {invite?.units.unit_number}</Text>
-              {invite?.units.monthly_rent && (
-                <Text style={s.detailRent}>{invite.units.monthly_rent.toLocaleString('nb-NO')} kr/mnd</Text>
+              <Text style={s.detailAddress}>{invite?.address}</Text>
+              <Text style={s.detailCity}>{invite?.postal_code} {invite?.city}</Text>
+              <Text style={s.detailUnit}>Enhet {invite?.unit_number}</Text>
+              {invite?.monthly_rent && (
+                <Text style={s.detailRent}>{invite.monthly_rent.toLocaleString('nb-NO')} kr/mnd</Text>
               )}
             </View>
             {!user ? (
