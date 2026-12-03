@@ -101,19 +101,23 @@ export default function InviteScreen() {
     }
 
     setAccepting(true);
-    const { error: invErr } = await supabase
-      .from('invitations')
-      .update({ status: 'accepted' })
-      .eq('id', invite.id);
 
-    if (invErr) { Alert.alert('Feil', invErr.message); setAccepting(false); return; }
-
+    // Enhets-oppdateringen må skje FØR invitasjonen merkes som brukt — RLS-
+    // policyen som lar en leietaker koble seg til enheten krever at det
+    // fortsatt finnes en gyldig, ventende invitasjon til e-posten deres.
     const { error: unitErr } = await supabase
       .from('units')
       .update({ tenant_id: user.id, lease_start: new Date().toISOString().split('T')[0] })
       .eq('id', invite.unit_id);
 
     if (unitErr) { Alert.alert('Feil', unitErr.message); setAccepting(false); return; }
+
+    const { error: invErr } = await supabase
+      .from('invitations')
+      .update({ status: 'accepted' })
+      .eq('id', invite.id);
+
+    if (invErr) { Alert.alert('Feil', invErr.message); setAccepting(false); return; }
 
     // Create lease record
     const { error: leaseErr } = await supabase
