@@ -27,6 +27,10 @@
     }
 
     html { scroll-behavior: smooth; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     body { font-family: 'Public Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
     h1, h2, h3, .step-num, .stat-num { font-family: 'Lexend', sans-serif; }
 
@@ -265,7 +269,7 @@
     section { padding: 100px 24px; }
     .section-header { text-align: center; margin-bottom: 64px; }
     .section-tag {
-      display: inline-block; background: var(--blue-light); color: var(--blue);
+      display: inline-block; background: var(--blue-light); color: #0058BA;
       font-size: 12px; font-weight: 700; padding: 6px 16px;
       border-radius: 100px; margin-bottom: 16px; letter-spacing: 0.8px; text-transform: uppercase;
     }
@@ -368,7 +372,7 @@
     }
     .btn-outline-white ion-icon { font-size: 20px; }
     .btn-outline-white:hover { border-color: rgba(255,255,255,0.8); }
-    .cta-note { font-size: 13px; opacity: 0.5; }
+    .cta-note { font-size: 13px; opacity: 0.65; }
 
     /* ── FOOTER ── */
     footer { background: var(--dark); color: #fff; padding: 64px 24px 32px; }
@@ -379,14 +383,14 @@
     }
     .footer-brand { display: flex; flex-direction: column; align-items: flex-start; }
     .footer-brand img { height: 72px; object-fit: contain; margin-bottom: 14px; }
-    .footer-brand p { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.65; max-width: 260px; }
+    .footer-brand p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.65; max-width: 260px; }
     .footer-col h4 { font-size: 12px; font-weight: 700; margin-bottom: 18px; opacity: 0.85; letter-spacing: 0.8px; text-transform: uppercase; }
-    .footer-col a { display: block; color: rgba(255,255,255,0.45); font-size: 14px; text-decoration: none; margin-bottom: 11px; transition: color .2s; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.65); font-size: 14px; text-decoration: none; margin-bottom: 11px; transition: color .2s; }
     .footer-col a:hover { color: #fff; }
     .footer-bottom {
       max-width: 1100px; margin: 28px auto 0;
       display: flex; justify-content: center; align-items: center;
-      font-size: 13px; color: rgba(255,255,255,0.3);
+      font-size: 13px; color: rgba(255,255,255,0.65);
     }
     /* Personvern modal */
     .pv-overlay {
@@ -457,6 +461,7 @@
 
   <!-- LEFT: text -->
   <div class="hero-left">
+    <h1 class="sr-only">BoligDialog: enklere hverdag for utleier og leietaker</h1>
     <img src="assets/transperant-icon2-cropped.png" alt="BoligDialog" style="width:230px;display:block;margin:0 auto 28px;" />
     <p>BoligDialog samler all kommunikasjon mellom utleier og leietaker på ett sted: meldinger, feilmeldinger, dokumenter og rapporter.</p>
     <div class="hero-buttons">
@@ -472,7 +477,7 @@
   </div>
 
   <!-- RIGHT: phones -->
-  <div class="hero-right">
+  <div class="hero-right" aria-hidden="true">
   <div class="phones">
 
     <!-- Phone 1: Landlord dashboard -->
@@ -784,7 +789,7 @@
           </div>
         </div>
       </div>
-      <div class="phone-showcase" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;justify-content:center;">
+      <div class="phone-showcase" aria-hidden="true" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;justify-content:center;">
         <!-- Utgifter: kategorivelger -->
         <div class="phone" style="width:195px;">
           <div class="phone-inner" style="height:445px;">
@@ -981,7 +986,7 @@
           </div>
         </div>
       </div>
-      <div class="phone-showcase" style="display:flex;gap:16px;align-items:flex-start;">
+      <div class="phone-showcase" aria-hidden="true" style="display:flex;gap:16px;align-items:flex-start;">
 
         <!-- Innflyttingsrapport -->
         <div class="phone" style="width:220px;">
@@ -1273,7 +1278,7 @@
   <div class="pv-modal">
     <button class="pv-close" onclick="document.getElementById('pvOverlay').classList.remove('open')">✕</button>
     <h2>Personvernerklæring</h2>
-    <p class="pv-date">Sist oppdatert: juni 2026</p>
+    <p class="pv-date">Sist oppdatert: desember 2026</p>
 
     <h3>1. Behandlingsansvarlig</h3>
     <p>BoligDialog AS er behandlingsansvarlig for personopplysningene som behandles i appen og på denne nettsiden. Kontakt oss på <strong>kontakt@boligdialog.no</strong> ved spørsmål om personvern.</p>
@@ -1293,7 +1298,8 @@
     <p>Opplysningene brukes til å:</p>
     <ul>
       <li>Levere og drifte tjenesten (avtaleoppfyllelse, jf. GDPR art. 6(1)(b))</li>
-      <li>Sende push-varsler og e-poster knyttet til leieforholdet (berettiget interesse)</li>
+      <li>Sende push-varsler om meldinger og feilmeldinger (samtykke, jf. GDPR art. 6(1)(a) — du slår dette av og på selv under Profil i appen)</li>
+      <li>Sende nødvendige e-poster knyttet til kontoen din, for eksempel ved passordtilbakestilling (avtaleoppfyllelse)</li>
       <li>Oppfylle eventuelle lovpålagte plikter</li>
     </ul>
 
@@ -1303,8 +1309,10 @@
     <h3>5. Deling med tredjeparter</h3>
     <p>Vi deler ikke personopplysninger med tredjeparter for kommersielle formål. Underleverandører som benyttes:</p>
     <ul>
-      <li><strong>Supabase Inc.</strong>: database, autentisering og fillagring</li>
-      <li><strong>Expo / Expo Go</strong>: push-varsler</li>
+      <li><strong>Supabase Inc.</strong>: database, autentisering og fillagring (servere i EU)</li>
+      <li><strong>Expo (650 Industries, Inc.)</strong>: sending av push-varsler. Dette innebærer overføring av push-token til en amerikansk leverandør, sikret med EUs standard personvernklausuler (SCC) som overføringsgrunnlag, jf. GDPR kapittel V</li>
+      <li><strong>Google Fonts (Google Ireland Limited)</strong>: skrifttypene på denne nettsiden lastes fra Googles servere, slik at IP-adressen din sendes til Google når du besøker siden</li>
+      <li><strong>unpkg.com (Cloudflare)</strong>: ikonbiblioteket på denne nettsiden lastes på samme måte fra en ekstern CDN-tjeneste</li>
     </ul>
 
     <h3>6. Dine rettigheter</h3>
@@ -1313,8 +1321,8 @@
     <h3>7. Sletting av data</h3>
     <p>Du kan slette kontoen din i appen under Profil → Slett konto. All personlig informasjon slettes innen 30 dager. Historiske leiedata (uten personidentifiserende informasjon) kan beholdes for statistikkformål.</p>
 
-    <h3>8. Informasjonskapsler</h3>
-    <p>Denne nettsiden bruker ingen sporingscookies. Vi bruker kun teknisk nødvendige cookies for å holde deg innlogget i appen.</p>
+    <h3>8. Informasjonskapsler og eksterne ressurser</h3>
+    <p>Denne nettsiden bruker ingen cookies i det hele tatt, verken til sporing eller annet. Selve appen bruker ikke cookies — innlogging holdes ved like gjennom sikker, kryptert lagring på enheten din. Nettsiden laster derimot skrifttyper og ikoner fra Google og unpkg.com (se punkt 5), noe som innebærer at disse tjenestene mottar IP-adressen din ved besøk på siden.</p>
   </div>
 </div>
 
